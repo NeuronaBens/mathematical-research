@@ -2,6 +2,8 @@
 
 **Research drafts for review · 14 December 2026**
 
+[¿Dónde están las piezas? · Ensayo visual en español, 10 páginas](Indicios-02-Donde-estan-las-piezas.pdf)
+
 A bijection can completely change the names of the states of a product Markov chain. If corresponding output sites still account for almost all the information between successive states, how many output letters must we change to recover a relabeling of the original sites?
 
 For a uniform input word and a common one-site transition, let $B$ be the mutual information missed by the sum of the corresponding site pairs. Let $D$ be the minimum expected Hamming distance to a fixed permutation of sites with a separate relabeling at each site. The articles study $B\ge cD$ for **all dimensions**. They use natural logarithms. Dividing both sides by the word length gives the per-site formulation.
