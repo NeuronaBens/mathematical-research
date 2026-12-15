@@ -55,11 +55,14 @@ def python_checks(full):
 
 
 def pdfs():
-    for paper in 'ABC':
-        folder = ROOT / 'papers' / paper
+    for paper in (
+        'rigidity-of-product-markov-chains',
+        'noise-stability-under-bijective-recoding',
+        'permutations-of-the-boolean-cube',
+    ):
         with TemporaryDirectory() as tmp:
-            source = Path(tmp) / 'main.tex'
-            source.write_bytes((folder/'main.tex').read_bytes())
+            source = Path(tmp) / f'{paper}.tex'
+            source.write_bytes((ROOT / 'papers' / source.name).read_bytes())
             for _ in range(3):
                 launch(['pdflatex', '-no-shell-escape', '-halt-on-error',
                         '-interaction=nonstopmode', '-file-line-error', source.name], tmp)

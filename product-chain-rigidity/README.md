@@ -1,8 +1,10 @@
 # Indicios 02 · Stability of product representations
 
-**Research drafts for review · 14 December 2026**
+**Gabriel Eugenio De la Puente Bozzo** · [*Neurona bens*](https://github.com/NeuronaBens)
 
-[¿Dónde están las piezas? · Ensayo visual en español, 10 páginas](Indicios-02-Donde-estan-las-piezas.pdf)
+Research drafts for review · 14 December 2026
+
+[¿Dónde están las piezas? · Ensayo visual en español, 10 páginas](donde-estan-las-piezas.pdf)
 
 A bijection can completely change the names of the states of a product Markov chain. If corresponding output sites still account for almost all the information between successive states, how many output letters must we change to recover a relabeling of the original sites?
 
@@ -12,9 +14,9 @@ For a uniform input word and a common one-site transition, let $B$ be the mutual
 
 | Article | Main result | Files |
 | --- | --- | --- |
-| A · Quantitative rigidity for recodings of product Markov chains | For a prime alphabet and a doubly stochastic transition with connected bipartite support, a positive coefficient exists exactly when no two symbols have both identical rows and identical columns. A specified three-state kernel admits $c=1/16000$. | [Manuscript](papers/A/main.pdf) · [TeX](papers/A/main.tex) |
-| B · Noise dependence of stability under bijective recoding | With retention $r$ and uniform refresh otherwise, the optimal coefficient has order $r^2(1-r)\log(e/(1-r))$ for every fixed alphabet size $q\ge2$. Both normalized endpoint limits have variational formulas. | [Manuscript](papers/B/main.pdf) · [TeX](papers/B/main.tex) |
-| C · A uniform gap above the single-row bound for permutations of the Boolean cube | The binary high-noise coefficient is strictly above the sharp single-output bound. A [23-bit permutation](checks/VI/orbits.txt) supplies a computer-assisted upper bound. | [Manuscript](papers/C/main.pdf) · [TeX](papers/C/main.tex) |
+| A · Quantitative rigidity for recodings of product Markov chains | For a prime alphabet and a doubly stochastic transition with connected bipartite support, a positive coefficient exists exactly when no two symbols have both identical rows and identical columns. A specified three-state kernel admits $c=1/16000$. | [Manuscript](papers/rigidity-of-product-markov-chains.pdf) · [TeX](papers/rigidity-of-product-markov-chains.tex) |
+| B · Noise dependence of stability under bijective recoding | With retention $r$ and uniform refresh otherwise, the optimal coefficient has order $r^2(1-r)\log(e/(1-r))$ for every fixed alphabet size $q\ge2$. Both normalized endpoint limits have variational formulas. | [Manuscript](papers/noise-stability-under-bijective-recoding.pdf) · [TeX](papers/noise-stability-under-bijective-recoding.tex) |
+| C · A uniform gap above the single-row bound for permutations of the Boolean cube | The binary high-noise coefficient is strictly above the sharp single-output bound. A [23-bit permutation](checks/VI/orbits.txt) supplies a computer-assisted upper bound. | [Manuscript](papers/permutations-of-the-boolean-cube.pdf) · [TeX](papers/permutations-of-the-boolean-cube.tex) |
 
 Each paper gives its own definitions and proof. B also treats a binary transition in dimensions three and four and classifies equality in dimensions seven and eight for $0 < r\le 1/5$. C improves on the seven-bit construction in higher dimension over that interval.
 
@@ -37,10 +39,10 @@ The manuscripts, software and checks were developed with substantial AI assistan
 
 ## Reproduce the checks
 
-Use a 64-bit Python 3.12 interpreter. From the repository root, enter `indicios-02` and run all checks there. Leave assertions enabled. The integrity check reads the shipped files, so run it before editing.
+Use a 64-bit Python 3.12 interpreter. From the repository root, enter `product-chain-rigidity` and run all checks there. Leave assertions enabled. The integrity check reads the shipped files, so run it before editing.
 
 ~~~sh
-cd indicios-02
+cd product-chain-rigidity
 python -B verify.py hashes
 python -B verify.py quick
 ~~~
