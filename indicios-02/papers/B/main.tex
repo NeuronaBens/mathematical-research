@@ -1,0 +1,1109 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=28mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{14,85,97}
+\hypersetup{colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink}
+\raggedbottom
+\widowpenalty=6000
+\clubpenalty=6000
+\hypersetup{pdftitle={Noise dependence of stability under bijective recoding}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\N}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\indic}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Maj}{\operatorname{Maj}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\fr}{\mathrm{F}}
+\title{Noise dependence of stability under bijective recoding}
+\author{}
+\makeatletter
+\def\ps@indicios{%
+  \let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@oddhead{\small\sffamily\color{ink}\textbf{Indicios\enspace / \enspace B}\quad Stability under independent refreshment\hfil\thepage}%
+  \let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{indicios}
+\date{\small\sffamily\color{ink}Indicios\enspace / \enspace B \qquad Working draft \qquad 14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A uniform word is refreshed independently at each site and a common
+bijection recodes the two words. We compare the temporal information
+lost by observing corresponding sites separately with the distance
+from relabeled coordinate permutations. Over all dimensions and every
+fixed alphabet size $q\ge2$, the optimal stability constant has order
+$r^2(1-r)\log(e/(1-r))$, where $r$ is the retention probability.
+We identify both normalized endpoint limits by variational formulas.
+A quadratic projection of the vector of symbol indicators gives the
+dimension-free estimate needed for the proof. For binary words of
+length three or four we find exactly one transition between two
+optimal recodings. For lengths seven and eight we compute the optimum
+at every $0<r\le1/5$ and classify equality. A ternary example separates
+dimensions two and three. The finite classifications use reproducible
+integer and rational certificates.
+\end{abstract}
+
+\section{Question and results}
+
+For $[q]=\{0,\ldots,q-1\}$, let $X$ be uniform on $[q]^n$. Given $X$,
+retain each symbol with probability $r$ and otherwise draw a fresh
+uniform symbol. All choices are independent between sites. Write $Y$
+for the resulting word, $U=F(X)$ and $V=F(Y)$, where $F$ is a
+bijection of the word space. Define
+\begin{align}
+ B_r(F)&=I(X;Y)-\sum_{i=1}^n I(U_i;V_i),\label{eq:loss}\\
+ D(F)&=\min_{\pi,\sigma}\sum_{i=1}^n
+     \Prb\{U_i\ne \sigma_i(X_{\pi(i)})\}.\label{eq:distance}
+\end{align}
+The minimization is over one site permutation $\pi$ and one
+permutation $\sigma_i$ of $[q]$ per site. The choices are fixed before
+sampling. Information is in nats. Both quantities are totals, so their
+ratio also compares per-site losses and distances.
+
+We study
+\[
+ C_{q,n}(r)=\min_{F:\,D(F)>0}\frac{B_r(F)}{D(F)},\qquad
+ C_q(r)=\inf_{n\ge2} C_{q,n}(r).
+\]
+A permutation of coordinates with separate relabelings has $D=0$
+and $B_r=0$. A nontrivial example in every $n\ge2$ is the shear
+$(x,y)\mapsto (x,x+y\bmod q)$, with other sites unchanged.
+
+\begin{thm}[Uniform scale and endpoint limits]\label{thm:scale}
+For every integer $q\ge2$, including composite $q$,
+\[
+ C_q(r)\asymp_q r^2(1-r)\log\frac{\mathrm e}{1-r}
+ \qquad(0<r<1).
+\]
+The following limits exist and are strictly positive and finite,
+\[
+ \alpha_q=\lim_{r\downarrow0}\frac{C_q(r)}{r^2},\qquad
+ \beta_q=\lim_{r\uparrow1}
+ \frac{C_q(r)}{(1-r)\log(1/(1-r))}.
+\]
+Their variational formulas are given in
+\eqref{eq:alpha} and \eqref{eq:beta} below.
+\end{thm}
+
+Near complete refresh each row has a quadratic approximation.
+To optimize over dimension, the error must also vanish on rows that
+are almost relabeled coordinates. Near zero refresh the difficulty
+is different. High degrees can grow with the dimension, so a
+term-by-term derivative for a fixed code need not control the
+infimum. We use a truncated trace bound that preserves the order of
+the two optimizations.
+
+For the binary problem write
+\[
+ J(t)=\tfrac12\big[(1+t)\log(1+t)+(1-t)\log(1-t)\big].
+\]
+Three candidate ratios, from a shear, a selector and a majority map,
+are
+\begin{align*}
+ A(r)&=2[J(r)-J(r^2)],\\
+ S(r)&=3[J(r)-J((r+r^2)/2)],\\
+ M(r)&=4[J(r)-J((3r+r^3)/4)].
+\end{align*}
+
+\begin{thm}[Binary transition]\label{thm:transition}
+For $0<r<1$,
+\[
+ C_{2,2}(r)=A(r),\qquad
+ C_{2,3}(r)=C_{2,4}(r)=\min\{S(r),M(r)\}<A(r).
+\]
+There is one crossing $r_*$ of $M$ and $S$, with
+\[
+ 0.424902080726<r_*<0.424902080727.
+\]
+The majority map attains the minimum below $r_*$ and the selector
+above it. Both attain it at equality. The same minimum holds for
+$n\ge3$ under the restriction that each row and each column of
+$(\E[U_iX_j])$ has at most four nonzero entries, using sign notation.
+\end{thm}
+
+For larger binary words put
+\begin{equation}\label{eq:seven}
+ T_7(r)=\frac{175r+35r^3+21r^5+25r^7}{256},\qquad
+ H(r)=\frac{32}{11}\big[J(r)-J(T_7(r))\big].
+\end{equation}
+
+\begin{thm}[Seven and eight sites]\label{thm:eight}
+For $0<r\le1/5$ and every $2\le n\le6$,
+\[
+ C_{2,7}(r)=C_{2,8}(r)=H(r)<C_{2,n}(r).
+\]
+The same comparisons hold for the leading coefficients at zero, with
+$H$ replaced by $34911/45056$. The minimizers coincide throughout
+this interval and for the leading coefficient. Up to separate
+signed permutations of the inputs and outputs, there is one class
+in dimension seven and two in dimension eight. The numbers of
+labeled maps are $1\,238\,630\,400$ and $317\,089\,382\,400$ respectively.
+\end{thm}
+
+These are finite-dimensional statements. For example, the
+three-bit coefficient $7/8$ already exceeds the seven-bit one.
+The classification gives no lower bound for the unrestricted
+infimum beyond its stated scope. Section~\ref{sec:ternary} gives
+a different dimension gap with a three-letter alphabet.
+
+\paragraph{Context.}
+The loss in \eqref{eq:loss} is a divergence to a product of
+marginals, a special case of the information projections studied
+by Choi, Wang and Wolfer \cite{Choi}. Recoding with a finite
+alphabet also occurs in discrete independent component analysis
+\cite{Painsky}. Here each recoded word already has independent
+sites. The question concerns dependence between the temporal pairs.
+Li and M\'edard \cite{Li} discuss related one-output noise
+functionals. Our localization argument follows the general principle
+of Friedgut, Kalai and Naor \cite{FKN} and Rubinstein and Safra
+\cite{RS} that concentration on first-order contributions constrains
+a Boolean function. We give the needed estimate directly for a
+balanced alphabet-valued output. We use standard facts on product
+Fourier expansions \cite{OD} and doubly stochastic matrices
+\cite{Birkhoff}.
+
+\section{From spectral mass to a global assignment}
+
+Let $P$ be the $q$ by $q$ uniform averaging matrix and
+$K_r=P+r(\Id-P)$. Define the two probability matrices
+$M_r=K_r/q$ and $M_0=P/q$, and set $A_0=(\Id-P)/q$.
+For an output $G=F_i$ write $f=e_G-\mathbf u$ for the centered
+indicator vector, where $e_b$ is the $b$th unit vector and
+$\mathbf u=q^{-1}\one$. Use the uniform probability inner product
+on words and Euclidean or Frobenius norms on the values of functions.
+
+For a set $S$ of sites let $E_S$ apply $\Id-P$ on $S$ and $P$
+elsewhere by tensor product. These are orthogonal projections
+summing to the identity. The noise operator is
+$\sum_S r^{|S|}E_S$. Put
+\[
+ H_k(a,b)=\sum_{|S|=k}\ip{E_S f_a}{E_S f_b},\qquad 1\le k\le n.
+\]
+Each $H_k$ is positive semidefinite and annihilates constants.
+Uniformity of $G$ gives $\sum_{k\ge1}H_k=A_0$. If $P_r$ is the
+joint law of $G(X),G(Y)$, then
+\begin{align}
+ P_r&=M_0+\sum_{k\ge1}r^kH_k,\nonumber\\
+ L_r&=M_r-P_r=\sum_{k\ge2}(r-r^k)H_k,\qquad
+ \tau_r=\tr L_r.\label{eq:resolution}
+\end{align}
+Define the higher-level mass
+$\varepsilon=\sum_{k\ge2}\tr H_k$ and put $v=1-1/q=\tr A_0$.
+In particular,
+\begin{equation}\label{eq:trace}
+ r(1-r)\varepsilon\le\tau_r\le r\varepsilon,\qquad
+ 0\preceq L_r\preceq r A_0,\qquad
+ \N{L_r}_{\fr}^2\le\min\{(r/q)\tau_r,\tau_r^2\}.
+\end{equation}
+The first inequality is uniform down to an almost trivial output.
+
+\begin{lem}[Balanced outputs]\label{lem:match}
+Set $s=(8q)^{-1/2}$ and $K_q=2+2(2+s^{-3})^2/v$.
+Every bijection satisfies
+\[
+ D(F)\le4K_q\sum_i\varepsilon_i .
+\]
+\end{lem}
+
+\begin{proof}
+We first recall a weak hypercontractive estimate with explicit
+constants. For a centered scalar function $g$ of one symbol with
+variance $b$, we have $|sg|^2\le b/8$ pointwise. Expanding the
+fourth power of $a+sg$ and using
+$4|ax^3|\le 2a^2x^2+2x^4$ shows
+$\N{K_s(a+g)}_4\le\N{a+g}_2$.
+For two factors the mixed-norm inequality
+$\N{\N{h}_{2,x}}_{4,y}\le\N{\N{h}_{4,y}}_{2,x}$
+follows by applying the triangle inequality in $L^2_y$ to $|h|^2$.
+It gives the product estimate by induction. For a vector of scalar
+functions, the triangle inequality in $L^2$ applied to the sum of
+their squares gives the same bound with the Euclidean norm inside.
+In particular a pure degree-$k$ vector $h$ satisfies
+$\N{h}_4\le s^{-k}\N{h}_2$.
+
+Write $p=\sum_j p_j$ for the first-level projection of $f$,
+where $p_j=\E[f\mid X_j]$, and set
+$x_j=\N{p_j}_2^2$, $w=\sum_j x_j=v-\varepsilon$.
+The degree-two projection of $pp^\top$ is
+$L=\sum_{j<k}(p_jp_k^\top+p_kp_j^\top)$.
+Different pairs are orthogonal. In each pair the cross term is
+twice the expectation of $(p_j^\top p_k)^2$, hence nonnegative.
+With $x_*=\max_j x_j$ this gives
+\begin{equation}\label{eq:cross}
+ w(w-x_*)\le 2\sum_{j<k}x_jx_k\le\N{L}_2^2.
+\end{equation}
+The identity
+$ff^\top=(\Id-P)\diag(e_G)(\Id-P)$
+implies that the degree-two part of $ff^\top$ has norm at most
+$\sqrt{\varepsilon}$. Indeed the linear map on the right contracts
+the Euclidean norm into the Frobenius norm. Using
+$pp^\top-ff^\top=(p-f)p^\top+f(p-f)^\top$ and $\N{f}\le1$
+pointwise, we get
+\begin{align*}
+ \N{L}_2^2
+ &=\ip{L}{pp^\top}\\
+ &\le 2\sqrt{\varepsilon}\N{L}_2+
+       \sqrt{\varepsilon}\N{p}_4\N{L}_4
+ \le(2+s^{-3})\sqrt{\varepsilon}\N{L}_2.
+\end{align*}
+This also covers $L=0$. When $w\ge v/2$,
+\eqref{eq:cross} gives $v-x_*\le K_q\varepsilon$.
+Otherwise $v<2\varepsilon$, giving the same conclusion.
+
+Choose a maximizing site $j$. The matrix
+$C_{ab}=\Prb(G=b\mid X_j=a)$ is doubly stochastic.
+Writing it as a convex combination of permutations shows that a
+permutation of labels predicts $G$ with success at least
+$\N{C}_{\fr}^2/q=1/q+x_*$. Thus the best such error $e_i$
+is at most $K_q\varepsilon_i$. Keep the chosen matches of all rows
+with $e_i<1/4$. No two can use the same input, since after undoing
+their labels they would agree with probability above $1/2$, whereas
+independence gives $1/q$. Complete the matching arbitrarily, charging
+each remaining output at most $1\le4e_i$. Summation proves the lemma.
+\end{proof}
+
+\section{Endpoint limits and estimates for every retention}
+
+Write $\I(P')=\KL(P'\Vert M_0)$ for a joint law with uniform
+marginals and $I_q(r)=\I(M_r)$. The loss of one output is
+$\ell_r=I_q(r)-\I(P_r)$, and $B_r=\sum_i\ell_{r,i}$.
+The reference matrix has two distinct entries, one on the diagonal
+and one off it. Expanding the logarithms and using the zero total
+mass of $L_r$ gives
+\begin{equation}\label{eq:entropy}
+ \ell_r=\lambda_r \tau_r-\KL(P_r\Vert M_r),\qquad
+ \lambda_r=\log\frac{1+(q-1)r}{1-r}.
+\end{equation}
+We will only use positivity of a row loss in regimes where it is proved.
+
+\subsection{Complete refresh}
+
+For $qr\le1/8$, the entries of both $M_r$ and $P_r$ lie in
+$[(1-qr)/q^2,(1+qr)/q^2]$. Indeed their differences from $M_0$
+are positive semidefinite and bounded above by $r A_0$.
+Taylor expansion of $x\log x$ with curvature $1/x$ gives
+\begin{equation}\label{eq:small}
+ \KL(P_r\Vert M_r)
+ \le\frac{q^2}{2(1-qr)}\N{L_r}_{\fr}^2
+ \le\frac47 qr\,\tau_r .
+\end{equation}
+Since $\lambda_r\ge qr/(1+(q-1)r)\ge8qr/9$, it follows that
+$\ell_r\ge qr\,\tau_r/4$. Thus with $u=1/(8q)$,
+\begin{equation}\label{eq:short}
+ B_r\ge \frac{qr^2}{8}\sum_i\varepsilon_i
+ \ge \frac{q}{32K_q}r^2 D
+ \qquad (0<r\le u).
+\end{equation}
+
+For the limit put $E=A_0-H_1$ for the row under consideration.
+Then $\tr E=\varepsilon$ and
+$r(1-r)E\preceq L_r\preceq rE$. By eigenvalue monotonicity,
+$\tr(L_r^2)=r^2\tr(E^2)(1+O(r))$. On the segments used in
+\eqref{eq:small} the curvature is $q^2+O_q(r)$. Combined with
+$\lambda_r=qr+O_q(r^2)$ and $\tr(E^2)\le\tr E/q$ this gives
+\begin{align*}
+ \ell_r &= r^2 g(E)+O_q(r^3\tr E),\\
+ g(E)&=q\tr E-\tfrac12 q^2\tr(E^2)
+      =\tfrac{q-1}{2}-\tfrac12 q^2\N{H_1}_{\fr}^2 .
+\end{align*}
+The last equality uses $A_0H_1=H_1/q$. Since
+$g(E)\ge q\tr E/2$, the expansion is relative, including when
+the leading term is zero. Summing, dividing by $r^2D$ and taking
+infima between the two factors $1\pm O_q(r)$ proves
+\begin{equation}\label{eq:alpha}
+ \alpha_q=\inf_{\substack{n\ge2,F\\D(F)>0}}
+ \frac{\sum_i g(A_0-H_{1,i})}{D(F)}.
+\end{equation}
+
+\subsection{A scale comparison by observing endpoints}
+
+For all positive integers $m$,
+\begin{equation}\label{eq:lag}
+ 0\le B_{r^m}\le mB_r.
+\end{equation}
+In fact, $B_r$ is the divergence of the joint law of the recoded pair
+from the product of its site-pair laws. This follows by expanding the
+entropies, using uniformity and invertibility. Compare the stationary
+recoded chain over $m$ steps with independent stationary Markov
+chains having the one-step conditional laws of each recoded site.
+The two full-word initial distributions agree and the divergence of
+the paths is $m B_r$ by the chain rule. Projection onto endpoints can
+only decrease it. The reference endpoint law is a product across
+sites. Splitting the endpoint divergence at the product of the
+actual endpoint marginals leaves the nonnegative sum of their
+individual divergences plus $B_{r^m}$, since $K_r^m=K_{r^m}$.
+This argument never treats an individual recoded site as a Markov
+chain.
+
+Choose the first $m\ge1$ with $r^m\le u$. Then $r^m\ge ur$ and
+$mu\le1+r+\cdots+r^{m-1}\le 1/(1-r)$.
+Consequently \eqref{eq:short} gives
+\begin{equation}\label{eq:uniform}
+ B_r\ge\frac{q u^3}{32K_q} r^2(1-r)D.
+\end{equation}
+
+\subsection{Rare refresh}
+
+Let $\delta=1-r$, $h=\log(1/\delta)$ and $p=v\delta$.
+For every fixed $M\ge1$ the following estimate holds as
+$\delta\downarrow0$, uniformly in the row and its length,
+\begin{equation}\label{eq:rare}
+ \ell_r\ge (h-O_{q,M}(1))\min\{\tau_r,M\delta\}.
+\end{equation}
+If $\tau_r\le M\delta$, use $M_r(a,b)\ge\delta/q^2$ and
+$\log x\le x-1$ to get
+\[
+ \KL(P_r\Vert M_r)\le\frac{q^2}{\delta}\N{L_r}_{\fr}^2
+       \le q^2 M\tau_r .
+\]
+Equation~\eqref{eq:entropy} applies with $\lambda_r\ge h$.
+
+If $\tau_r>M\delta$, the probability of a change in the output is
+$x=p+\tau_r$. The loss equals the conditional entropy of that output
+pair minus the corresponding entropy of the reference pair. The latter
+is $ph+O_q(\delta)$. Every off-diagonal conditional probability of the
+output pair is at most $qx$. Discarding the nonnegative diagonal
+terms, its conditional entropy is at least $x\log(1/(qx))$. Up to
+$x=1/(\mathrm e q)$ this bound increases in $x$, so it is at least
+$(p+M\delta)h-O_{q,M}(\delta)$ for small $\delta$ in this range.
+For larger $x$, use $P_r\succeq M_0$. Each diagonal conditional
+probability is at least $1/q$ and each off-diagonal one at most $v$.
+The lower bound $-\log v/(\mathrm e q)>0$ suffices in this range.
+This proves \eqref{eq:rare}.
+
+Consider the nondecreasing function
+\[
+ W(s)=\inf_{\substack{n\ge2,F\\D(F)>0}}
+ \frac{\sum_i\tau_{s,i}}{(1-s)D(F)},\qquad 0<s<1.
+\]
+Indeed in each row the coefficient of $\tr H_k$ in $\tau_s/(1-s)$
+is $s+\cdots+s^{k-1}$ for $k\ge2$. The estimate
+\eqref{eq:trace} and Lemma~\ref{lem:match} give
+$W(s)\ge s/(4K_q)$, and the shear gives $W(s)\le s$ since its
+mixed row has all its centered mass $v$ in degree two and $D=v$.
+
+By \eqref{eq:entropy} and $\lambda_r/h\to1$, the upper limit of
+$C_q(r)/(\delta h)$ is at most $\sup_s W(s)$. Conversely, fix $s<1$
+positive and take $M=1/(1-s)$. For $r\ge s$ the coefficient
+monotonicity and $\tau_s\le1$ give
+\[
+ \min\{\tau_r,M\delta\}\ge \delta\tau_s/(1-s).
+\]
+Summing \eqref{eq:rare} and dividing by $\delta hD$ gives the lower
+bound $(1-O_{q,M}(1/h))W(s)$ after taking the infimum for small enough
+$\delta$. Take the lower limit first and then the supremum over $s$.
+We have proved
+\begin{equation}\label{eq:beta}
+ \beta_q=\sup_{0<s<1}W(s).
+\end{equation}
+The order of operations matters. For any one fixed code the limit
+of its normalized cost is $\sum_{i,k}(k-1)\tr H_{k,i}/D$ by
+\eqref{eq:entropy}, since each $\tau_{r,i}=O_F(\delta)$ and the
+divergence term is $O_{q,F}(\delta)$. We do not assert that the
+infimum of these fixed-code limits equals \eqref{eq:beta}.
+
+\subsection{Shears and the upper bounds}
+
+The shear's mixed output is uniform at the next time if either
+input is refreshed. Its conditional transition is $K_{r^2}$.
+It is independent of each single initial input and its contribution
+to $D$ is $v$. The untouched output contributes zero to both totals.
+Thus
+\begin{equation}\label{eq:shear}
+ C_q(r)\le\frac{I_q(r)-I_q(r^2)}{v},\qquad
+ I_q(r)=\frac{1+(q-1)r}{q}\log(1+(q-1)r)+v(1-r)\log(1-r).
+\end{equation}
+The right-hand ratio is asymptotic to $qr^2/2$ at zero and to
+$\delta\log(1/\delta)$ at one. These estimates,
+\eqref{eq:alpha}, \eqref{eq:uniform} and \eqref{eq:beta}
+prove Theorem~\ref{thm:scale}.
+
+For a prime power $q$, identify the alphabet with its finite field.
+The bound \eqref{eq:shear} is exact among invertible affine maps
+in every length at least two. A row with $k$ nonzero coefficients
+has transition $K_{r^k}$, by conditioning on whether a contributing
+input is refreshed. If $k\ge2$ that row is independent of every
+single input and contributes $v$ to the distance. All one-input rows
+can be matched exactly since they use distinct inputs. The ratio is
+therefore an average of $(I_q(r)-I_q(r^k))/v$ over the mixed rows.
+The smallest such term occurs at $k=2$, by
+$I_q'(r)=v\lambda_r>0$.
+
+For any $q$ the same optimum holds when every output is either a
+relabeled input or independent of each single input, provided
+$qr^2\le1/8$. An independent row has $H_1=0$ and hence
+$0\preceq P_r-M_0\preceq r^2 A_0$. The derivation of
+\eqref{eq:small} with $r^2$ as the reference retention uses only
+these bounds and the two reference entries. It gives
+$\I(P_r)\le I_q(r^2)$. The matching argument is unchanged.
+
+Finally, appending identity sites preserves both $B_r$ and $D$.
+For the reverse distance inequality, reassign every old output
+matched to a new input to an unused old input. Its error can be
+kept at most $v$ by averaging over label permutations, and restore
+the added sites to their own inputs. In particular $C_{q,n}(r)$ is
+nonincreasing in $n$.
+
+
+\section{A ternary dimension gap}\label{sec:ternary}
+
+For a fixed length, let $\alpha_{q,n}$ and $\beta_{q,n}$ denote
+the endpoint limits defined as in Theorem~\ref{thm:scale} using
+$C_{q,n}$. Finiteness permits minimizing the fixed-code limits.
+
+\begin{prop}\label{prop:three}
+For a three-letter alphabet,
+\[
+ C_{3,3}(1/4)<C_{3,2}(1/4),\qquad
+ \alpha_{3,3}\le\frac{1453}{1107}<\frac{49}{36}=\alpha_{3,2},
+ \qquad \beta_{3,2}=\frac23 .
+\]
+In particular $\beta_3\le2/3$ whereas the affine limit is one.
+\end{prop}
+
+\begin{proof}
+Here is a finite certificate. Generate all partitions of the nine
+two-site words into three triples, labeling blocks in order of first
+appearance. There are $9!/((3!)^3 3!)=280$ possible rows. Keep
+unordered pairs whose ordered output values are all distinct.
+There are $5040$ pairs, as expected from the free action of
+$2(3!)^2=72$ relabelings on the $9!$ bijections. Distances and costs
+are invariant under this action. Discard the unique pair of distance
+zero. For three sites take just the image list
+\[
+ \begin{array}{rrrrrrrrr}
+ 19&22&0&4&13&9&3&21&14\\
+ 7&1&6&16&10&15&12&5&11\\
+ 25&18&26&24&2&17&20&23&8
+ \end{array}
+\]
+in row order. Words are indexed by base-three integers from zero,
+most significant digit first.
+
+For each row $G$, let $N_{bja}$ count inputs with $G(x)=b$ and
+$x_j=a$. Its best error count against input $j$ is
+$3^n-\max_\sigma\sum_a N_{\sigma(a),j,a}$, with six permutations
+to check. Minimize the total over site permutations. The three-site
+example has error counts $(13,13,15)$ for each output and $D=41/27$.
+The centered conditional indicators give
+\[
+ H_1(b,c)=3^{1-2n}\sum_{j,a}
+ (N_{bja}-3^{n-2})(N_{cja}-3^{n-2}).
+\]
+Using \eqref{eq:alpha} the two-site minimum is $49/36$ in 45 orbits.
+The three-site numerator has terms $4621/6561$, $4228/6561$ and
+$4228/6561$. The rare-refresh numerator in dimension two is
+$\sum_i\tr(A_0-H_{1,i})$, since the only higher degree is two.
+The corresponding minimum ratio is $2/3$ in 48 orbits.
+
+To evaluate the retention $1/4$, sum
+$\prod_j (3+3\indic{x_j=y_j})/36^n$ over word pairs $(x,y)$
+for each prescribed output pair. For each logarithm of $x>0$ use
+$z=(x-1)/(x+1)$ and sum $2z^j/j$ for odd $j$ through 47. The
+absolute error is at most $2|z|^{49}/(49(1-z^2))$. Rational
+intervals give
+\begin{align*}
+ 0.06974823300303&<C_{3,2}(1/4)<0.06974823300304,\\
+ 0.06904939095396&< B_{1/4}(F)/D(F)<0.06904939095397
+\end{align*}
+for the three-site example on the second line. These finite checks
+are implemented in \texttt{checks/II/Separacion.py}. They certify
+a strict comparison without determining $C_{3,3}(1/4)$.
+\end{proof}
+
+\section{Two competing recodings on the Boolean cube}
+
+Use sign inputs and outputs. For a row $f_i$ write
+\[
+ \widehat f_i(S)=\E\left[f_i(X)\prod_{j\in S}X_j\right],
+ \quad W_{k,i}=\sum_{|S|=k}\widehat f_i(S)^2,\quad
+ a_{ij}=|\E[f_i(X)X_j]|.
+\]
+Every row is balanced. The Walsh masses sum to one and $W_{0,i}=0$.
+The rows and columns of $(a_{ij})$ are both absolute first-level
+coefficients of balanced signs, using $F^{-1}$ for the columns.
+The joint law of two uniform signs of correlation $t$ assigns
+probability $(1+tab)/4$ to $(a,b)$. Thus, putting $w_i=W_{1,i}$,
+\begin{align}
+ t_i&=\sum_{k\ge1} W_{k,i}r^k,\qquad
+ B_r=\sum_i [J(r)-J(t_i)],\nonumber\\
+ L&=\max_\pi\sum_i a_{i,\pi(i)},\qquad D=(n-L)/2 .
+ \label{eq:binary}
+\end{align}
+Indeed each optimal sign can be chosen separately. Since
+$J(t)=t^2/2+O(t^4)$ near zero, the fixed-code leading ratio is
+$(n-\sum_i w_i^2)/(n-L)$.
+
+\subsection{Matching criterion and examples}
+
+For $c\ge0$ it suffices for $B_r\ge cD$ to find numbers $m_i$ with
+\begin{equation}\label{eq:credit}
+ L\ge\sum_i m_i,\qquad 2[J(r)-J(t_i)]\ge c(1-m_i).
+\end{equation}
+A nonnegative matrix $P'$ with row and column sums at most one
+gives a random partial matching with those edge probabilities.
+Indeed, with $R,C$ the diagonal matrices of row and column deficits,
+the block matrix
+$\left(\begin{smallmatrix}P'&R\\ C&(P')^\top\end{smallmatrix}\right)$
+is doubly stochastic. Decompose into permutations and keep the first
+block. A partial matching extends to a perfect one without decreasing
+its weight.
+
+In dimension two the six balanced signs are exactly the three
+nonconstant characters and their negatives. Two different outputs
+must be orthogonal. Thus $D>0$ requires one parity and one coordinate
+up to signs, giving $A$. In dimension three encode a positive sign by
+a set bit, the first site least significant. The selector and
+majority maps have image lists, from input zero,
+\[
+ F_S=(0,1,2,4,5,3,7,6),\qquad F_M=(0,1,2,4,3,5,6,7).
+\]
+The eight-term sums give $(W_1,W_2,W_3)=(1/2,1/2,0)$ for every
+selector row and the same absolute row $(0,1/2,1/2)$, hence $L=1$.
+The majority rows have masses $(3/4,0,1/4)$ and all nine correlations
+have magnitude $1/2$, so $L=3/2$. Equation~\eqref{eq:binary} gives
+$S$ and $M$. These examples and the two-bit shear can be padded
+to every $n\ge3$.
+
+\subsection{Four nonzero entries per row and column}
+
+Assume the support condition of Theorem~\ref{thm:transition}.
+Write a sorted absolute row as $a\ge b\ge c\ge d\ge0$, padding
+with zeros if necessary. Put $w=a^2+b^2+c^2+d^2$ and
+$u=\sum_{k\ {\rm odd}} W_k$. The odd part
+$g(x)=(f(x)-f(-x))/2$ satisfies $\E|g|=\E g^2=u$.
+For any linear form $T$,
+\[
+ \E[fT]=\E[gT]\le u+\E[(|T|-1)_+],\qquad
+ \E[fT]\le\E|T|.
+\]
+Choose input signs so the coefficients are nonnegative, using
+dummy independent signs for padding. The second bound applied to
+sums of two and four signs, and the first to coefficient lists
+$(1)$, $(1,1,1)$, $(1/2,1/2,1/2,1/2)$ and $(2,1,1,1)$ give
+\begin{align}
+ a+b&\le1,\qquad a+b+c+d\le3/2,\qquad a\le u\le1,\nonumber\\
+ u&\ge a+b+c-1/2,\qquad u\ge (a+b+c+d)/2-1/8,\nonumber\\
+ u&\ge 2a+b+c+d-5/4.\label{eq:poly}
+\end{align}
+
+\begin{lem}\label{lem:four}
+There are row values satisfying $L\ge\sum_i m_i$ and
+\begin{equation}\label{eq:slacks}
+ 3m\ge2w,\qquad 3m\ge 6w-2u-1
+\end{equation}
+in every row.
+\end{lem}
+
+\begin{proof}
+Start with edge probabilities $2a_{ij}/3$, feasible by the first
+line of \eqref{eq:poly} applied to rows and columns. The expected
+row weight is $2w/3$. Choose the first applicable line of this table.
+\[
+\begin{array}{c|l|l|r}
+ &\text{Conditions}&m&\text{Vertices}\\ \hline
+ {\rm I}&a\le5/8&2w/3&30\\
+ {\rm II}&5/8\le a\le2/3,\ d\ge1/6&2w/3&28\\
+ {\rm III}&5/8\le a\le2/3,\ d\le1/6&
+ 2w/3+(2a-1-1/6)/12&42\\
+ {\rm IV}&a\ge2/3&a-(2/3)(1-a)(3/2-a)&23
+\end{array}
+\]
+
+In III, if none of the three largest edges of the row is present,
+force the largest. The probability of this event is at least
+$1-2(a+b+c)/3\ge (2a-1)/3\ge1/12$, using $b,c\le1-a$.
+The old row edge costs at most $1/6$ and a competing edge of the
+same column costs at most $1-a$. The gain is therefore at least
+$2a-1-1/6>0$ on the event. In IV force the largest unconditionally.
+The other entries of that column are bounded by $1-a$ and sum to
+at most $3/2-a$. Their expected matched weight is no more than
+$(2/3)(1-a)(3/2-a)$. These estimates give the displayed values of $m$.
+
+All forced entries exceed $1/2$, so they are disjoint by the column
+bound. Make the decisions on the original sample, delete all edges
+in the forced rows and columns and insert the chosen edges. Charging
+a removal twice only lowers the estimate. The total expectation
+therefore gives $L\ge\sum_i m_i$.
+
+For \eqref{eq:slacks}, the two differences of left and right sides
+are concave on each closed region. In I through III the first is
+affine and the second has quadratic part $-4w$. In IV the function
+$m$ is concave. Append the region constraints to \eqref{eq:poly}
+and $a\ge b\ge c\ge d\ge0$. For every choice of five independent
+boundary planes, solve the five equalities over the rationals and
+retain feasible solutions, removing duplicates. The right column
+gives the vertex counts. Both differences have nonnegative values
+there, as checked by \texttt{checks/IV/Certificate.py}. This
+suffices by concavity.
+\end{proof}
+
+\subsection{Interpolation of the loss}
+
+Let $c_*=\min\{A,S,M\}$, $p=(1+r)/2$ and $b_*=(3+r^2)/4$.
+For every row
+\[
+ 0\le t\le wr+(1-u)r^2+(u-w)r^3 .
+\]
+The function $J(r)-J(t)$ is decreasing and concave on $[0,r]$,
+since $J'(t)=\operatorname{arctanh}t$ and $J''(t)=1/(1-t^2)$.
+At $r^2,pr,b_*r,r$ the losses are bounded below by $c_*$ times
+$1/2,1/3,1/4,0$ respectively. Any convex combination of these
+arguments dominating $t$ gives the corresponding lower bound
+for the loss.
+
+For $w\le1/2$, replacing $u$ by $w$ in the upper bound gives the
+mixture of $r^2,pr$ with weights $1-2w,2w$. For $w>1/2$ and
+$u\ge 2w-1/2$, replace $u$ by $2w-1/2$ to obtain the mixture of
+$pr,b_*r$ with weights $3-4w,4w-2$. Here $w\le3/4$ by $u\le1$.
+In both cases the loss is at least $c_*(1/2-w/3)$.
+
+Otherwise the bound itself is the mixture of $pr,b_*r,r$ with
+weights $2-2u,4u-4w,4w-2u-1$. These sum to one and are nonnegative
+since $w\le u<2w-1/2$. The loss is at least $c_*(2+u-3w)/3$.
+Applying the first inequality of \eqref{eq:slacks} in the first
+two cases and the second in the last gives \eqref{eq:credit}
+with $c=c_*$. The three constructions attain the minimum among them.
+
+\subsection{The crossing}
+
+Integrating $J''$ twice gives
+\begin{equation}\label{eq:series}
+ J(t)=\sum_{d=2,4,\ldots}\frac{t^d}{d(d-1)}
+ \qquad (|t|<1).
+\end{equation}
+For $r\le3/10$ the degree-two contribution to $(A-M)/r^2$ is
+$(1-r^2)^2/8$, greater than the bound $4r^2/[12(1-r^2)]$
+on any adverse tail. For $3/10\le r\le1/2$ we have
+\[
+ \frac{A-S}{r^2}\ge
+ \frac{(1-r)(5r-1)}8-\frac{3r^2}{12(1-r^2)}>0.
+\]
+Multiplying the right side by $8(1-r^2)$ gives a concave polynomial
+on this interval with positive endpoint values. For $r\ge1/2$
+put $h=r(1-r)/2$. For $r^2\le s\le pr$,
+\[
+ h\le r^2(1-r)\le s(1-s)<\frac{s(1-s^2)}{1+s^2}.
+\]
+Thus $s+h<2s/(1+s^2)$ and the double-angle formula gives
+$J'(s+h)<2J'(s)$. Integration from $r^2$ to $pr$ gives $A>S$.
+
+For $r\ge1/2$ we also have $b_*\le(3p+1)/4$, so strict convexity
+gives $S<M$. For $0<r\le1/2$ set $G=(S-M)/r^2$ and
+$T_d=4b_*^d-3p^d-1$. The series for $G$ has terms
+$r^{d-2}T_d/[d(d-1)]$ and can be differentiated termwise on
+$[0,1/2]$ after continuous extension to zero. The first term has
+derivative $(-6+6r+4r^3)/8\le-5/16$. For $d\ge4$ we have
+$T_d\le4(13/16)^4-1<3/4$ and $T_d'\le d$.
+Consequently the tail derivative is at most
+\[
+ \frac5{12}\sum_{d=4,6,\ldots}r^{d-3}\le5/18<5/16.
+\]
+Thus $G$ decreases strictly from $1/4$ to a negative value.
+Summing through $d=40$ at the two rational bounds of
+Theorem~\ref{thm:transition}, with error at most
+$4r^{40}/[42\cdot41(1-r^2)]$, gives positive and negative signs
+in that order. This proves the theorem.
+
+\section{A certificate at eight sites}
+
+We prove Theorem~\ref{thm:eight} in dimension eight and recover
+smaller dimensions by padding. The main issue is to control
+second-level mass. A row with a favorable first level may incur
+a different cost at positive retention depending on how much mass
+it can place at degree two.
+
+\subsection{A discrete matching bound}
+
+In dimension eight a balanced sign differs from any signed coordinate
+on an even number of words. Thus its absolute first-level coefficients
+are integers divided by 64. Orient the inputs and sort to write them
+as $k_1/64,\ldots,k_8/64$, with
+$64\ge k_1\ge\cdots\ge k_8\ge0$. Call this tuple of integers a profile.
+Set
+\[
+ D_0=700000,\quad C=\frac{34911}{45056},\quad
+ W=\sum_j k_j^2,\quad w=\frac{W}{4096},\quad
+ m=\frac{\sum_j k_jP_{k_j}}{64D_0}.
+\]
+Use $P_0=0$ and the following integer table. Each line starts at the
+index on its left and runs through eight consecutive indices.
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{r|rrrrrrrr}
+ $k$&$P_k$&$P_{k+1}$&$P_{k+2}$&$P_{k+3}$&$P_{k+4}$&$P_{k+5}$&$P_{k+6}$&$P_{k+7}$\\ \hline
+ 1&0&0&0&9672&6983&11749&19620&22741\\
+ 9&31222&38968&44543&49934&55326&60895&66644&72570\\
+ 17&79069&85164&92030&100000&106134&113213&124157&134571\\
+ 25&136697&143988&153286&162529&173181&182160&198269&208636\\
+ 33&200421&211267&218424&228272&240606&252767&265226&277197\\
+ 41&288690&299777&313037&326918&340876&357296&372580&389093\\
+ 49&406061&423854&441465&462923&481374&500329&516280&540740\\
+ 57&545987&559077&570738&583961&603234&626862&660157&700000
+\end{tabular}
+\end{center}
+
+\begin{lem}[Row certificate]\label{lem:eight}
+For every balanced sign on eight inputs, $\sum_j P_{k_j}\le D_0$.
+For $0<r\le1/5$ the row satisfies
+\begin{equation}\label{eq:row8}
+ 1-w^2\ge C(1-m),\qquad
+ 2[J(r)-J(t)]\ge H(r)(1-m).
+\end{equation}
+Both are strict unless the row is a signed coordinate or a majority
+of seven signed inputs. Both are equalities in those two cases.
+\end{lem}
+
+The lemma applied to rows and inverse rows makes
+$P_{64a_{ij}}/D_0$ feasible for partial matching. It follows that
+$L\ge\sum_i m_i$. Summing gives the two global bounds by
+\eqref{eq:binary} and \eqref{eq:credit}. Any strict row precludes
+equality. We now prove the lemma by reducing each nonexceptional
+profile to a quadratic test over the entire interval.
+
+\subsection{Prefix constraints and higher degrees}
+
+Testing $f$ against the unweighted and weighted sums of each prefix
+of inputs gives
+\begin{equation}\label{eq:prefix}
+ \sum_{j\le i}k_j\le64\,\E\left|\sum_{j\le i}X_j\right|,\qquad
+ \sum_{j\le i}k_j^2\le64\,\E\left|\sum_{j\le i}k_j X_j\right|.
+\end{equation}
+The eight unweighted ceilings are $64,64,96,96,120,120,140,140$.
+Also $W\le4096$ by Parseval. For $i=3,5,7$ let $\Maj_i$ be majority
+of the first $i$ signs. Its nonzero first coefficients are $c_i/64$,
+where $(c_3,c_5,c_7)=(32,24,20)$ by counting ties among the other
+inputs. In particular
+\[
+ h_i=i c_i-\sum_{j\le i} k_j
+ =128\,\E\left[\left|\sum_{j\le i}X_j\right|\indic{f\ne\Maj_i}\right].
+\]
+Since the sum cannot vanish, every Walsh coefficient differs from
+its majority counterpart by at most $2\Prb(f\ne\Maj_i)\le h_i/64$.
+Hence
+\begin{equation}\label{eq:deficit}
+ |k_j-c_i|\le h_i\quad(j\le i),\qquad
+ k_j\le h_i\quad(j>i).
+\end{equation}
+
+Summing $\Maj_7(x)\prod_{j\in S}x_j$ over its 128 inputs and dividing
+by 128 gives coefficient magnitudes $20/64,4/64,4/64,20/64$ in
+degrees $1,3,5,7$ respectively. Even degrees vanish. The masses are
+therefore $(175,35,21,25)/256$ at the four odd degrees, giving
+\eqref{eq:seven}. With $h=h_7$ and $x_+=\max(x,0)$ we obtain
+\begin{equation}\label{eq:higher}
+ T=(20-h)_+^2+21(4-h)_+^2\le4096\sum_{k\ge5}W_k .
+\end{equation}
+If $h=0$, the row is that majority, with $m=5/16$.
+If $k_1=64$, the row is a coordinate, with $m=1$.
+In both cases $\sum_jP_{k_j}=D_0$ and \eqref{eq:row8} holds with
+equality by direct substitution.
+
+\subsection{Second degree from antipodal pairs}
+
+Choose one representative from each pair $\{x,-x\}$ and form
+$v(x)=|\sum_j k_j x_j|$. Let
+$\Delta=\sum_x v(x)-2W$ over the 128 representatives.
+Indeed, the signed sum of $f(x)\sum_j k_jx_j$ over all inputs is
+$4W$. Dividing by two and grouping pairs gives a contribution at
+most $v(x)$ per pair and zero if $f(x)=f(-x)$. Thus the scores of
+the equal pairs sum to at most $\Delta$. Balance forces equal
+numbers of positive and negative equal pairs. Let $b_0$ be the
+largest number of smallest scores summing to at most $\Delta$,
+and set $j=\lfloor b_0/2\rfloor$.
+
+The even part $e(x)=(f(x)+f(-x))/2$ is centered, with
+$\E|e|=\E e^2\le j/64$. For independent words $x,y$,
+\[
+ W_2=\E[e(x)e(y)K_2(x,y)],\qquad
+ K_2(x,y)=\sum_{a<b}x_ax_by_ay_b
+ =\frac{(\sum_a x_ay_a)^2-8}{2}.
+\]
+Subtracting 12 from the kernel preserves the expectation and
+bounds its absolute value by 16. Together with Parseval and
+\eqref{eq:higher} this gives
+\[
+ 4096W_2\le Z=\min\{4096-W-T,\ 64j,\ 16j^2\}.
+\]
+For $(20,20,20,20,20,20,10,10)$ include 520 in this minimum.
+In fact $\Delta=0$. With $x_8=1$ the zero scores have $x_7=-1$
+and three positive signs among the first six. The restricted
+kernel has absolute row sum
+$28+9\cdot4+9\cdot4+4=104$, by distances $0,2,4,6$ in these six
+positions. Both the kernel and the even part are unchanged by
+antipodal flips. Thus $W_2\le20\cdot104/128^2=520/4096$.
+
+\subsection{From an interval to three inequalities}
+
+From \eqref{eq:series}, for $0<r\le1/5$,
+\[
+ J(r)\le r^2/2+r^4/12+5r^6/144,\qquad
+ J(T_7)\ge T_7^2/2+T_7^4/12.
+\]
+In the square keep the leading term and the cross term of degrees
+one and three. In the fourth power keep only the leading term.
+Using $r^2\le1/25$ gives
+\begin{equation}\label{eq:benchmark}
+ \frac{H(r)}{r^2}\le C-\frac{3r^2}{40}.
+\end{equation}
+Indeed the resulting coefficient of $r^2$ is bounded above by
+\[
+ \frac{32}{11}\left(\frac1{12}+\frac5{144\cdot25}
+ -\frac{175\cdot35}{256^2}-\frac{175^4}{12\cdot256^4}\right)
+ <-\frac3{40}.
+\]
+
+Put $z=Z/4096$, $u=T/4096$, $v=1-w-z-u$. Moving residual mass
+to the earliest allowed degrees gives
+\[
+ t/r\le Y(r)=w+zr+vr^2+ur^4,\quad E=Y(1/5),\quad b=2wz .
+\]
+All coefficients are nonnegative. For every term of degree at least
+two in $Y(r)^2$, use its value at $1/5$ times $25r^2$ as an upper
+bound. Keeping the first two terms of the loss series gives
+\begin{align*}
+ Y(r)^2&\le w^2+br+25(E^2-w^2-b/5)r^2,\\
+ 2[J(r)-J(t)]/r^2&\ge1-Y(r)^2+r^2(1-E^4)/6 .
+\end{align*}
+Once $\sum_j P_{k_j}\le D_0$ we have $m\le1$. Thus by
+\eqref{eq:benchmark} it suffices for strictness in both parts of
+\eqref{eq:row8} to have $a-br+gr^2>0$ on $[0,1/5]$, where
+\begin{align*}
+ a&=1-w^2-C(1-m),\\
+ g&=(1-E^4)/6-25(E^2-w^2-b/5)+3(1-m)/40.
+\end{align*}
+Test $a>0$ and $25a-5b+g>0$. If $2g>5b$, test $4ag>b^2$ as
+well. These check both endpoints and any interior minimum, since
+$b\ge0$. A simpler sufficient condition, from
+$t/r\le w+(1-w)r$, is
+\begin{equation}\label{eq:cheap}
+ 1-[(1+4w)/5]^2>C(1-m).
+\end{equation}
+
+\subsection{Finite verification of the row certificate}
+
+The full enumeration is in \texttt{checks/VII/Verify.py}. We give
+the search rules and intermediate counts to permit reimplementation.
+
+\paragraph{Small square sums.}
+For $W<1885$, allow all ordered tuples. Start at length zero and
+square sum zero with both totals zero. At each of eight steps extend
+by all $0\le k\le64$ with new square sum below 1885. At each new
+sum retain separately the maximum $\sum P_{k_j}$ and the minimum
+$\sum k_jP_{k_j}$. Both extrema propagate exactly by adding the
+corresponding entry and optimizing over predecessors. All 1885
+final states have maximum below $D_0$ and satisfy \eqref{eq:cheap}
+using the minimum.
+
+\paragraph{Larger square sums.}
+Append every integer between zero and the previous value, starting
+with upper bound 64. Enforce \eqref{eq:prefix} and $W\le4096$ on
+each prefix. Stop a branch if filling the remaining places with
+the latest entry cannot reach 1885. Absolute signed sums update
+by replacing each $x$ by $x+k,|x-k|$, with mean $\max(x,k)$.
+The following counts include profiles that may have no realizing row.
+\begin{center}
+\begin{tabular}{lr}
+After the prefix tests and cutoff&$40\,825\,552$\\
+Also passing \eqref{eq:deficit}&$39\,808\,894$\\ \hline
+Coordinate or majority profiles&$2$\\
+Other profiles with $W+T>4096$&$0$\\
+Certified by \eqref{eq:cheap}&$23\,755\,817$\\
+Certified by the quadratic test&$16\,053\,075$\\
+Uncertified profiles&$0$
+\end{tabular}
+\end{center}
+In both strict cases the price sum is below $D_0$.
+The two exceptional profiles were checked directly.
+
+\paragraph{Arithmetic.}
+All tests can use rational arithmetic. The implementation speeds
+up the larger enumeration by testing a lower polynomial with signed
+64-bit integers at scale $S_0=10^8$. Round $C,E,E^2,E^4$ upwards,
+squaring the upper endpoints successively. For $a$ round both
+subtractions upwards in magnitude and subtract another $1000/S_0$.
+Use an upper $b$ for the negative linear term. In $g$ round $w^2$,
+$b$ and the positive last term down and use the upper powers of $E$.
+Round the first quotient down as well. This bounds the polynomial
+from below pointwise, so it is the vertex of the lower polynomial
+that must be tested. The simple bound uses upper endpoints for
+the quantities subtracted and the same extra margin. Scaled
+squares are at most $S_0^2$. In the vertex branch the lower
+quadratic coefficient is positive and below $1/4$ before scaling,
+since $E^2\ge w^2+b/5$. The price products are bounded by
+$3S_0\cdot64D_0$ after checking the sum of prices, and score
+lists use at most 256 entries bounded by 140. These bounds leave
+all intermediate integer products within range. This completes
+the proof of Lemma~\ref{lem:eight}.
+
+\section{Equality cases on seven and eight sites}
+
+Every nontrivial row in a minimizer attaining the bound must be a
+majority on seven signed inputs. Its first coefficients recover its
+support and signs uniquely. We describe two possible forms and
+verify that each realizes the bound.
+
+\paragraph{One coordinate.}
+A coordinate cannot be used by a majority row because distinct
+outputs are independent. Thus if a coordinate occurs, there is
+exactly one, since all-coordinate maps have $D=0$. The other
+outputs are signed majorities on the remaining seven inputs.
+Normalize the first majority to all positive signs by column flips.
+For two majorities with the same support and sign distance
+$d=0,\ldots,7$, summation over the 128 words gives unnormalized
+inner products
+\[
+ (128,48,48,0,0,-48,-48,-128).
+\]
+Flip each later row to have four negatives. Its positive positions
+form a triple. Any two such triples meet once, since the sign
+distance must be even and equal to four.
+
+Among the $\binom{35}{6}$ sets of six triples on seven labels,
+210 pass this intersection test. Permuting the seven labels in
+one passing set gives all 210. A representative before normalization
+is $x\mapsto\sgn(Qx)$, with signs taken entrywise and
+\[
+ Q_{ij}=(-1)^{i\cdot j},\qquad
+ i,j\in\mathbb F_2^3\setminus\{0\}.
+\]
+The dot product is over $\mathbb F_2$. Evaluating it on all inputs
+gives 128 distinct outputs. Hence every passing configuration is
+bijective. Restoring the six row orders, six row flips and seven
+column flips gives $210\cdot6!\cdot2^{13}=1\,238\,630\,400$
+labeled seven-site maps. On eight sites, choose the input and
+output positions and the sign of the untouched coordinate, giving
+$8^2\cdot2$ times this count.
+
+\paragraph{No coordinate.}
+Now all eight rows are majorities. Since $P_{20}=D_0/7$, each
+column occurs at most seven times by Lemma~\ref{lem:eight} applied
+to the inverse. Hence every column occurs exactly seven times.
+Align the omitted positions with the diagonal. Two rows overlap
+on six inputs. The unnormalized inner products over the 256 words
+for shared sign distances $0,\ldots,6$ are
+\[
+ (176,96,48,0,-48,-96,-176).
+\]
+Thus each pair differs at exactly three shared positions.
+
+Normalize the first row and first column to positive off-diagonal
+signs. In the remaining seven by seven matrix each row has three
+positive entries. For a pair of rows the distance among their five
+shared positions in this matrix is three. By parity exactly one of
+their two reciprocal entries is positive. The rows have five
+positive occurrences on their shared positions, so the two triples
+intersect once.
+
+For label $i$ choose any triple avoiding $i$. Extend the list
+one row at a time, checking intersection size one and exactly one
+reciprocal membership against each previous row. This gives 240
+lists. Simultaneous permutations of the labels in one list give
+the same 240. A representative is $\sgn(Qx)$ with $Q$ zero on
+the diagonal, first row positive and first column negative elsewhere.
+On the other seven labels in $\mathbb Z/7\mathbb Z$, take
+$Q_{ij}=1$ when $j-i\in\{1,2,4\}$ and $-1$ at the remaining
+off-diagonal positions. Its first column can be flipped to obtain
+the stated normalization. The finite check evaluates one normalized
+representative on all 256 words and finds distinct images.
+Allowing all omitted positions and undoing the fourteen border
+signs gives $8!\cdot2^{14}\cdot240=158\,544\,691\,200$ labeled
+maps, the same number as for the previous type on eight sites.
+Both orbit checks and the two bijectivity tests are included in
+\texttt{checks/VII/Verify.py}.
+
+Each majority block admits a matching of entries of magnitude
+$5/16$, by any permutation in the complete block and any derangement
+in the block with zero diagonal. Its contribution per row to the
+distance is $11/32$ and to the loss $J(r)-J(T_7(r))$. Thus both
+types attain $H$ and the limiting coefficient $C$. Padding a
+seven-site minimizer yields the first type. Conversely a map on
+at most six sites attaining either bound would pad to an eight-site
+minimizer with at least two coordinates. Finiteness of each set of
+bijections gives strictness. This proves Theorem~\ref{thm:eight}.
+
+\section{Verification and questions}
+
+The proof of Theorem~\ref{thm:scale} is analytic. The ternary
+comparison, the vertex and crossing tests, and the finite certificate
+and classification at eight sites use computation. The files cited
+above contain explicit checks. The separate program
+\texttt{checks/VII/Audit.py} recomputes the larger profiles with a
+different summation of the antipodal scores and uses exact rational
+minima for the difficult quadratics. It shares the mathematical
+reduction and the integer table. Selected arguments, including the
+interpolation and the test for a positive quadratic, have Lean
+proofs in \texttt{lean/Fourth.lean} and \texttt{lean/Seventh.lean}.
+The full theorems rely on the written proofs and finite checks.
+
+Two different questions remain even for binary words. Can the
+supremum over $s$ in \eqref{eq:beta} be interchanged with the
+infimum over codes? For fixed positive retention, must a finite
+dimension attain $C_2(r)$? The eight-site calculation provides
+only a finite comparison. For context, the companion draft
+\emph{A uniform gap above the single-row bound for permutations of
+the Boolean cube} gives a 23-site construction improving $H$ on
+$0<r\le1/5$. None of the arguments here uses that construction.
+
+\begin{thebibliography}{9}
+
+\bibitem{Birkhoff}
+G. Birkhoff.
+Tres observaciones sobre el \'algebra lineal.
+\emph{Univ. Nac. Tucum\'an, Revista A} \textbf{5} (1946), 147--151.
+
+\bibitem{Choi}
+M. C. H. Choi, Y. Wang and G. Wolfer.
+Geometry and factorization of multivariate Markov chains with
+applications to MCMC acceleration and approximate inference.
+\href{https://arxiv.org/abs/2404.12589}{arXiv 2404.12589} (2024).
+
+\bibitem{FKN}
+E. Friedgut, G. Kalai and A. Naor.
+FKN, first proof, rewritten.
+\href{https://arxiv.org/abs/2105.03246}{arXiv 2105.03246} (2021).
+
+\bibitem{Li}
+J. Li and M. M\'edard.
+Boolean functions: noise stability, non-interactive correlation
+distillation, and mutual information.
+\href{https://arxiv.org/abs/1801.04462}{arXiv 1801.04462} (2018).
+
+\bibitem{OD}
+R. O'Donnell.
+\emph{Analysis of Boolean Functions}.
+Revised edition.
+\href{https://arxiv.org/abs/2105.10386}{arXiv 2105.10386} (2021).
+
+\bibitem{Painsky}
+A. Painsky, S. Rosset and M. Feder.
+Generalized independent component analysis over finite alphabets.
+\href{https://arxiv.org/abs/1508.04934}{arXiv 1508.04934} (2015).
+
+\bibitem{RS}
+A. Rubinstein and M. Safra.
+Boolean functions whose Fourier transform is concentrated on pairwise
+disjoint subsets of the input.
+\href{https://arxiv.org/abs/1512.09045}{arXiv 1512.09045} (2015).
+
+\end{thebibliography}
+\end{document}

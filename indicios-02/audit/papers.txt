@@ -1,0 +1,9 @@
+PDF reproduction with the local verification driver
+
+Three pdfLaTeX passes per manuscript. Shell escape disabled.
+Text, page dimensions and RGB rendering at 96 dpi compared page by page.
+Metadata timestamps excluded from comparison.
+
+A | 19 pages | 21 bookmarks | 131 links | all pages match.
+B | 15 pages | 21 bookmarks | 63 links | all pages match.
+C | 13 pages | 15 bookmarks | 63 links | all pages match.

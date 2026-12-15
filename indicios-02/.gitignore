@@ -1,0 +1,15 @@
+/build/
+__pycache__/
+*.py[cod]
+*.nb[ci]
+*.log
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.olean
+*.ilean
+*.pdfsync
+.venv/
+lean/.lake/
+lean/lake-manifest.json

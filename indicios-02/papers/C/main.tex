@@ -1,0 +1,957 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=28mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{14,85,97}
+\hypersetup{colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink}
+\raggedbottom
+\widowpenalty=6000
+\clubpenalty=6000
+\hypersetup{pdftitle={A uniform gap above the single-row bound for permutations of the Boolean cube}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Cube}{\mathcal C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\kstar}{\kappa_*}
+\newcommand{\cz}{c_0}
+\newcommand{\sign}{\operatorname{sgn}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{A uniform gap above the single-row bound\\for permutations of the Boolean cube}
+\author{}
+\makeatletter
+\def\ps@indicios{%
+  \let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@oddhead{\small\sffamily\color{ink}\textbf{Indicios\enspace / \enspace C}\quad An extremal problem on the Boolean cube\hfil\thepage}%
+  \let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{indicios}
+\date{\small\sffamily\color{ink}Indicios\enspace / \enspace C \qquad Working draft \qquad 14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $A=\E YX^\top$ for two uniform sign vectors with arbitrary joint law.
+We compare the sum of the fourth powers of the Euclidean row norms of $A$
+with its maximum assignment weight $L(A)$ in absolute value.
+For a single Boolean output, the sharp coefficient in the corresponding
+inequality with the sum of cubed absolute correlations is $1-4/\pi^2$.
+Odd majorities approach this value. We prove a strictly larger
+dimension-free lower bound for the joint problem. A conditional
+calculation in Stein's equation restricts near equality to rows with many
+small coefficients or rows close to single coordinates. For the former
+rows, independence of the output signs forces a variance lower bound that
+contradicts a smooth approximation on the input cube. A permutation of
+the $23$-cube gives a computer-assisted upper bound of $0.751919$. We
+also give an equivalent finite transport criterion and identify the
+constant as a high-noise limit.
+\end{abstract}
+
+\section{Two extremal problems}
+
+Write $\Cube_n=\{-1,1\}^n$ for $n\ge1$. Let $X$ and $Y$ each be uniform on
+$\Cube_n$. Their joint distribution is arbitrary. Define
+\[
+ A_{ij}=\E[Y_i X_j],\qquad z_i^2=\sum_j A_{ij}^2,\qquad
+ L(A)=\max_{\pi\in S_n}\sum_i |A_{i,\pi(i)}|.
+\]
+A permutation of the cube means a bijection $F:\Cube_n\to\Cube_n$.
+For $Y=F(X)$ the number $z_i^2$ is the level-one Fourier weight of
+$F_i$, where the Walsh basis is orthonormal for uniform measure.
+Moreover
+\begin{equation}\label{eq:distance}
+ \min_{\pi\in S_n,\,\epsilon\in\Cube_n}
+       \sum_i\PP(Y_i\ne \epsilon_i X_{\pi(i)})=\frac{n-L(A)}{2}.
+\end{equation}
+This follows by choosing each sign for a fixed assignment. The left side
+measures expected Hamming error for one fixed choice of coordinates and
+signs. It vanishes precisely for a signed coordinate permutation almost
+surely.
+
+Our extremal constant is
+\begin{equation}\label{eq:star}
+ \kstar=\inf_{\substack{n\ge1,\ F:\Cube_n\to\Cube_n\ \mathrm{bijective}\\
+                 Y=F(X),\ L(A)<n}}\frac{n-\sum_i z_i^4}{n-L(A)}.
+\end{equation}
+Set $\alpha=\sqrt{2/\pi}$ and $\cz=1-\alpha^4$.
+Throughout the proofs, terminating decimal constants denote exact
+rationals.
+
+\begin{theorem}\label{thm:main}
+For all $n\ge1$ and all couplings of the two uniform words,
+\begin{equation}\label{eq:main}
+ n-\sum_i z_i^4 \ \ge\ (\cz+10^{-41})\bigl(n-L(A)\bigr).
+\end{equation}
+The infimum in \eqref{eq:star} is unchanged if arbitrary couplings are
+allowed. A finite certificate gives
+\[
+ 1-\frac{4}{\pi^2}+10^{-41}\ \le\ \kstar\ \le\
+ \frac{12168761462251888196801791}{16183614500398532130766848}
+ < 0.751919.
+\]
+\end{theorem}
+
+The size of the increment is secondary. Its positivity separates two
+optimization problems. To see the origin of the smaller constant, observe
+that $\norm{A}_{\op}\le1$ by Cauchy--Schwarz applied to the linear forms
+$u^\top Y$ and $v^\top X$. Thus the matrix of entrywise squares is doubly
+substochastic. Complete it to a doubly stochastic matrix by adding the
+outer product of the row and column deficits divided by their common
+total if that total is positive. The Birkhoff--von Neumann theorem
+\cite{birkhoff} then gives
+\begin{equation}\label{eq:credit}
+ L(A)\ge\sum_{i,j}|A_{ij}|^3.
+\end{equation}
+Indeed the right side is no larger than the mean absolute assignment
+weight in a permutation decomposition of this completion.
+
+For a single sign $f=f(X)$ put $a_j=\E[f X_j]$, $z^2=\sum_j a_j^2$
+and $p=\sum_j |a_j|^3$. This gives the following sharp scalar problem.
+
+\begin{theorem}\label{thm:row}
+For every sign function on every finite cube,
+\begin{equation}\label{eq:row}
+ 1-z^4-\cz(1-p)\ \ge\ \frac{\cz}{1000}p(1-z).
+\end{equation}
+The infimum of $(1-z^4)/(1-p)$ for $p<1$ is $\cz$. The inequality
+also holds for a random sign coupled with $X$.
+\end{theorem}
+
+In fact majority on an odd number $n$ of signs has
+$a_j=2^{1-n}\binom{n-1}{(n-1)/2}$, by conditioning on all signs except
+one. Stirling's formula gives $z^2\to2/\pi$ and $p\to0$. Each such
+majority can occur as one output of a permutation, since the remaining
+$n-1$ outputs may be taken as $X_1X_j$ for $j>1$. These signs determine
+the word up to global sign and majority fixes that sign. Consequently
+summing the best inequality of the form $1-z^4\ge c(1-p)$ and applying
+\eqref{eq:credit} gives only $c=\cz$. Theorem~\ref{thm:main} uses
+additional restrictions on the simultaneous occurrence of such rows.
+
+\subsection*{Context and proof strategy}
+
+The first level of the Boolean spectrum connects this problem to
+stability of dictators \cite{fkn,odonnell}. The opposite regime concerns
+Rademacher sums with small coefficients \cite{kst}. Yu \cite{yu}
+obtains a quadratic rate in the small-coefficient approximation to the
+Gaussian first absolute moment and the corresponding quadratic order for
+the level-one bound. Our argument uses the absolute-value Stein equation
+and the interval average associated with a sign summand
+\cite{ross,yu}. We keep the conditional difference between the absolute
+value and the product with the Boolean output. This gives the cubic term
+in \eqref{eq:row}. A related use of doubly stochastic matrices for cube
+bijections appears in Narang and Ju \cite{narang}, who study the signs
+of inner products between two words before and after a permutation.
+
+The proof of the uniform improvement has two steps. First, any
+significant contribution to the denominator from rows outside a
+neighborhood of the majority regime gives a quantitative surplus in
+\eqref{eq:row}. Second, if too much of the denominator comes from
+inside that neighborhood, certain linear forms in the output signs have
+two incompatible descriptions. Their characteristic functions are
+products of cosines, yet one input sign gives an almost constant
+discrete derivative for many of them. A column count prevents
+additional unchanged coordinates from diluting this contradiction.
+
+\section{A scalar inequality from Stein's equation}
+
+A sign coupled with $X$ can be written as $f(X,U)$ for $U$ uniform on
+$[0,1]$ and independent of $X$, using the conditional probabilities given
+$X$. The same construction realizes a vector $Y$ with its full
+conditional law using a single $U$. We shall average over one coordinate
+of $X$ at a time, always holding $U$ fixed.
+
+Suppose $z>0$. In this section alone we reverse input signs to arrange
+$a_j\ge0$ for the row under consideration. Put
+\[
+ h_j=a_j/z,\qquad T=\sum_j h_jX_j,\qquad
+ \sum_j h_j^2=1,\qquad \E[fT]=z.
+\]
+In particular $z\le1$. Define an odd function $g$ by
+\[
+ g(x)=-1+\alpha\int_0^\infty e^{-xt-t^2/2}\,dt
+ \qquad (x\ge0).
+\]
+The Gaussian integral gives $g(0)=0$, and differentiation and integration
+by parts give the Stein equation
+\begin{equation}\label{eq:stein}
+ g'(x)-xg(x)=|x|-\alpha .
+\end{equation}
+The derivative is continuous and even. On $[0,\infty)$ it is increasing
+and concave, since on the positive half-line $g''>0$ and $g'''<0$ by
+differentiation under the integral. Also $g''(0+)=1$. Thus
+$g'(x)-|x|$ is concave on the whole line, as its two one-sided
+derivatives at zero agree.
+
+\begin{lemma}\label{lem:stein}
+For $0<h\le1$ put
+\[
+ d(h,s)=\frac{g'(s+h)+g'(s-h)}2-\frac{g(s+h)-g(s-h)}{2h},
+ \qquad d_0(h)=d(h,0).
+\]
+Then
+\begin{equation}\label{eq:two}
+ z-\alpha\le z\sum_j h_j^3 d_0(h_j),\qquad
+ \E|T|-\alpha\le \tfrac12\sum_j h_j^3 ,
+\end{equation}
+where terms with $h_j=0$ are omitted.
+\end{lemma}
+
+\begin{proof}
+The function $d(h,s)$ is even in $s$. For $|s|\ge h$ it is nonpositive
+by concavity of $g'$ on each half-line. On $0\le s\le h$ the average
+of the two endpoint values $g'(h+s)$ and $g'(h-s)$ decreases by
+concavity. The integral average increases, as its derivative is
+$[g'(h+s)-g'(h-s)]/(2h)$. Also $d_0(h)\ge0$ by monotonicity of $g'$
+on $[0,h]$. Applying the endpoint inequality to the concave function
+$g'-|\cdot|$ and evaluating the contribution of the absolute value
+gives
+\begin{equation}\label{eq:d}
+ d(h,s)\le d_0(h),\qquad
+ d(h,s)\le\frac{(h^2-s^2)_+}{2h}\le(h-|s|)_+,\qquad
+ d_0(h)\le h/2 .
+\end{equation}
+
+Fix $j$ with $h=h_j>0$ and write $s=T-hX_j$. Let $\E_j$ average over
+$X_j$ only. On the resulting two-point space set
+\[
+ \Delta_j=\E_j(|T|-fT),\qquad \sigma_j=\E_j[fX_j].
+\]
+We claim
+\begin{equation}\label{eq:fiber}
+ d(h,s)\le \Delta_j+\sigma_j d_0(h).
+\end{equation}
+For $f=X_j$ this follows from $\Delta_j\ge0$. For $f=-X_j$,
+$\Delta_j=\max(|s|,h)+h\ge 2h$, which suffices by \eqref{eq:d}.
+For either constant sign, $\sigma_j=0$ and
+$\Delta_j\ge\max(|s|,h)-|s|$, again sufficient.
+
+Averaging \eqref{eq:stein} at $T$, using $\sum h_j^2=1$ and
+$\E_j X_jg(T)=[g(s+h)-g(s-h)]/2$, gives
+\[
+ \E|T|-\alpha=\sum_j h_j^2 \E d(h_j,T-h_jX_j).
+\]
+The upper bound $d\le h_j/2$ proves the second estimate. Applying
+\eqref{eq:fiber} instead, with $\E\sigma_j=zh_j$ and
+$\E\Delta_j=\E|T|-z$, cancels the common absolute moment and proves
+the first.
+\end{proof}
+
+For comparison, \eqref{eq:two} and $d_0(h)\le h/2$ already yield
+$z(1-\sum_j h_j^4/2)\le\alpha$. Squaring gives
+$z^2\le\alpha^2+z^2\sum_j h_j^4\le\alpha^2+\max_j a_j^2$.
+For the cubic estimate we need the dependence of $d_0$ on $h$.
+
+\subsection{Two polynomial estimates}
+
+Set
+\begin{align*}
+ U_0(h)&=\tfrac12 h+\tfrac38 h^3+\tfrac5{48}h^5+\tfrac1{48}h^7,\\
+ V_0(h)&=\tfrac23 h^2+\tfrac4{15}h^4+\tfrac2{35}h^6+\tfrac1{105}h^8,\\
+ D(a,h)&=U_0(h)-aV_0(h),\\
+ H(z)&=1-\tfrac{31}{25}(1-z),\qquad
+ \rho(z)=1-\tfrac{1-z}{1000}.
+\end{align*}
+For $0<h\le1$, \eqref{eq:stein} gives
+\[
+ d_0(h)=h-\alpha+(h-1/h)g(h)\le D(\alpha,h).
+\]
+Indeed, Taylor's formula for $e^{-ht}$ through degree seven has
+nonnegative remainder for $ht\ge0$. Integrating the polynomial against
+$\alpha e^{-t^2/2}$ shows
+\[
+ g(h)\ge -\alpha h+\tfrac12 h^2-\tfrac{\alpha}{3}h^3+\tfrac18 h^4
+      -\tfrac{\alpha}{15}h^5+\tfrac1{48}h^6-\tfrac{\alpha}{105}h^7 .
+\]
+The multiplier $h-1/h$ is nonpositive.
+
+\begin{lemma}\label{lem:poly}
+For $0.7978\le a\le 0.798$, the derivative $\partial_h D(a,h)$ is
+positive on $[0,1]$. For $0.79\le z<1$,
+\[
+ G(a,z):=z^2(1-a^4)\rho(z)
+       -D(a,H(z))(z+a)(z^2+a^2)>0.
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to check both assertions at $a_*=0.798$. For the derivative
+this follows from $V_0'\ge0$. For the second, let $x=H(z)$,
+$Z=z^2\rho(z)$, $U=U_0(x)$ and $V=V_0(x)$. We have
+$0\le x\le z\le1$ and $x^2\le Z$, since
+$z^2-x^2=0.24(1-z)(z+x)\ge z^2(1-z)/1000$.
+The coefficients of $V_0$ are positive and sum to one, so $V\le x^2$.
+Also $U\ge V$, as
+\begin{align*}
+ 1680(U-V)=x(1-x)\big[&(840-280x)+x^2(350-98x)\\
+                      &+x^4(77-19x)+16x^6\big].
+\end{align*}
+Thus
+\[
+ G(a,z)=Z-Uz^3-(U-zV)(az^2+a^2z+a^3)-(Z-V)a^4
+\]
+is nonincreasing in $a$.
+
+For completeness we give the short arithmetic check. Form
+\[
+ P(v)=(1+v)^7\partial_hD\left(a_*,\frac{v}{1+v}\right),\qquad
+ Q(v)=(1+v)^{11}G\left(a_*,\frac{0.79+v}{1+v}\right).
+\]
+Since $G(a_*,1)=0$, $Q$ has degree at most ten. The lists of
+$\lfloor1000[v^k]P\rfloor$ and $\lfloor1000[v^k]Q\rfloor$, beginning
+at $k=0$, are respectively
+\begin{align*}
+ &(500,2436,5241,6313,4586,1971,497,42),\\
+ &(1,23,120,363,707,930,837,507,197,44,4).
+\end{align*}
+These integers can be checked by replacing each monomial $b y^\ell$
+in the respective polynomials in $h$ and $z$ by
+$b(c+v)^\ell(1+v)^{d-\ell}$, with $(c,d)=(0,7)$ and $(0.79,11)$.
+All coefficients are positive. Taking $v\ge0$ covers both intervals
+up to their right endpoints. The leading coefficient of $P$ gives
+$\partial_hD(a_*,1)>0$ as well.
+\end{proof}
+
+\subsection{Proof of the scalar inequality}
+
+The bounds $0.7978<\alpha<0.798$ follow, for example, by using the
+alternating series for the two arctangents in
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ through powers $11$ and $13$.
+Write $h_*=\max_j h_j$ when $z>0$. By Lemmas~\ref{lem:stein}
+and~\ref{lem:poly},
+\begin{equation}\label{eq:scalar}
+ z^2(z-\alpha)\le pD(\alpha,h_*)\le p(1-\alpha),\qquad
+ z^3 h_*^3\le p=z^3\sum_j h_j^3\le z^3 .
+\end{equation}
+Here $D(\alpha,1)=1-\alpha$. In particular we have the useful bound
+\begin{equation}\label{eq:seven}
+ 1-p\le (1-z)\left(1+z+\frac{z^2}{1-\alpha}\right)\le7(1-z).
+\end{equation}
+It also holds when $z=0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:row}]
+We need $\cz\rho(z)p\ge z^4-\alpha^4$. For $z\le\alpha$ this is
+immediate, and $z=1$ implies $p=1$ by \eqref{eq:seven}.
+Suppose that $\alpha<z<1$ and $\cz\rho(z)p\le z^4-\alpha^4$.
+Using $p/z^3\le1$ gives
+\[
+ h_*^3\le p/z^3\le \frac{z-\alpha^4/z^3}{\cz}+\frac{1-z}{1000}.
+\]
+The first term on the right is concave in $z$ and its derivative at
+one is $(1+3\alpha^4)/\cz>3.721$. Its tangent there gives
+\[
+ 1-3(1-h_*)\le h_*^3\le1-3.72(1-z),\qquad h_*\le H(z).
+\]
+Consequently \eqref{eq:scalar} and Lemma~\ref{lem:poly} imply
+\[
+ z^2(z-\alpha)\le pD(\alpha,H(z))
+  < \frac{pz^2\cz\rho(z)}{(z+\alpha)(z^2+\alpha^2)} .
+\]
+This contradicts the assumption. The majority example in Section~1
+establishes sharpness.
+\end{proof}
+
+\section{Why the rows cannot approach their scalar bound together}
+
+Write
+\[
+ p_i=\sum_j |A_{ij}|^3,\qquad d_i=1-p_i,\qquad
+ u_i=1-z_i^4-\cz d_i .
+\]
+In particular $0\le d_i\le1$ and $u_i\ge0$ by Theorem~\ref{thm:row}.
+Fix
+\[
+ \delta=10^{-34},\qquad \tau=10^{-11},\qquad \eta=10^{-6}.
+\]
+Call row $i$ diffuse if
+\[
+ |z_i-\alpha|\le\delta,\qquad
+ p_i\le\delta .
+\]
+Let $G$ denote these rows, $m=|G|$ and $H=\sum_{i\notin G}d_i$.
+We use the letter $H$ without an argument only for this sum.
+
+\begin{lemma}\label{lem:outside}
+For each $i\notin G$, $u_i\ge10^{-5}\delta d_i$.
+\end{lemma}
+\begin{proof}
+Drop the subscript. If $z<\alpha-\delta$, then
+$u\ge\alpha^4-z^4\ge\alpha^3\delta$. Otherwise $z>0.79$.
+If $z>\alpha+\delta$, \eqref{eq:scalar} gives
+$p(1-\alpha)\ge z^2(z-\alpha)>(0.79)^2\delta$, hence $p>\delta$.
+For $\alpha-\delta\le z\le\alpha+\delta$ the inequality $p>\delta$
+holds by exclusion from $G$. In either case \eqref{eq:row} and
+\eqref{eq:seven} yield
+$u\ge\cz\delta d/7000\ge10^{-5}\delta d$.
+\end{proof}
+
+Our key estimate will be $m\le68H$. Only the sum $H$ is relevant here.
+For example, adjoining any number of unchanged coordinates increases $n$
+but has no effect on the ratio in \eqref{eq:star}.
+
+\subsection{Counting columns}
+
+Consider the $m\times n$ matrix $B$ with entries $b_{ij}=A_{ij}/z_i$ for
+$i\in G$. We use the original signs of all entries simultaneously.
+Every row has Euclidean norm one and
+$\norm{B}_{\op}^2\le 1/(0.79)^2<2$, by the contraction bound for $A$.
+Since
+$\delta<(0.79\tau)^3$, every row in $G$ satisfies
+\begin{equation}\label{eq:small}
+ \max_j |b_{ij}|\le\tau,\qquad
+ \sum_j |b_{ij}|^3\le\frac{\delta}{0.79^3},\qquad
+ \sum_j b_{ij}^4\le K_4:=\frac{\tau\delta}{0.79^3}.
+\end{equation}
+Write
+\[
+ s_j=\sum_{i\in G} b_{ij}^2,\qquad
+ N_*=\#\{j:s_j\ge3/4\}.
+\]
+Then $0\le s_j<2$ and $\sum_j s_j=m$.
+
+\begin{lemma}\label{lem:columns}
+One has $m\le\tfrac34(m+H)+2N_*+4H$.
+\end{lemma}
+\begin{proof}
+For every column put
+\[
+ q_j=\sum_{i\notin G}|A_{ij}|^3,\qquad
+ e_j=\sum_{i\notin G}|A_{ij}|^2(1-|A_{ij}|).
+\]
+The column bound $\sum_i |A_{ij}|^2\le1$ gives $q_j\le1$.
+For any $i\notin G$, put $a=|A_{ij}|$. Since
+$1-a^2\ge\sum_{k\in G}|A_{kj}|^2\ge s_j/2$, we have
+$1-a\ge s_j/4$. Hence $s_jq_j\le4e_j$. Splitting
+$s_j=s_j(1-q_j)+s_jq_j$ now yields
+\[
+ s_j\le\tfrac34(1-q_j)+2\mathbf 1_{\{s_j\ge3/4\}}+4e_j .
+\]
+Summing and using $\sum_j(1-q_j)=m+H$ and
+$\sum_j e_j=\sum_{i\notin G}(z_i^2-p_i)\le H$ proves the lemma.
+\end{proof}
+
+\subsection{A lower bound from the output signs}
+
+Realize $Y=Y(X,U)$ as in Section~2. For any real function $W$ of
+$(X,U)$ define
+\[
+ D_jW=\tfrac12\big(W(X^{j,+},U)-W(X^{j,-},U)\big),
+\]
+where $X^{j,\pm}$ replaces sign $j$ by $\pm1$. The corresponding
+average is $M_jW=\E_j W$, so $W=M_jW+X_jD_jW$.
+Let $V=B^\top Y_G$ and put
+\[
+ S=\sum_j\Var(D_jV_j),\qquad
+ r_j=\E D_jV_j=\E[X_jV_j]=\sum_{i\in G}z_i b_{ij}^2\ge0.79s_j .
+\]
+
+\begin{lemma}\label{lem:lower}
+We have $S\ge N_*/3000$.
+\end{lemma}
+\begin{proof}
+Fix $s_j\ge3/4$ and take $t=\pi/(2r_j)\le8/3$. Write $\mathrm i^2=-1$.
+The characteristic function of $M_j V_j+X_jr_j$ vanishes at $t$,
+since $M_j V_j$ is independent of $X_j$ and $\cos(tr_j)=0$. Thus
+\[
+ |\E\exp(\mathrm i t V_j)|\le
+ t\E|D_j V_j-r_j|\le\tfrac83\sqrt{\Var(D_j V_j)} .
+\]
+On the other hand, the signs in $Y_G$ are mutually independent. Hence
+\[
+ \E\exp(\mathrm i t V_j)=\prod_{i\in G}\cos(tb_{ij})
+   \ \ge\ \exp(-0.55t^2s_j)>1/20.
+\]
+Indeed $|tb_{ij}|\le(8/3)\tau$ and
+$\cos u\ge1-u^2/2\ge e^{-0.55u^2}$ on $|u|\le0.1$,
+using $\log(1-v)\ge-v/(1-v)$ for $0\le v<1$. Also
+$0.55t^2s_j\le0.55\pi^2/(3\cdot0.79^2)<2.91<\log 20$.
+The last two bounds follow from $\pi<22/7$ and
+$e^{2.91}<2.72^3/1.09<20$. Each such column therefore contributes
+at least $(3/160)^2>1/3000$ to $S$.
+\end{proof}
+
+\subsection{An upper bound from the input signs}
+
+We will approximate $Y_i$ by a smooth function of
+$T_i=\sum_k b_{ik}X_k$ for $i\in G$. Define
+\[
+ \phi(x)=
+ \begin{cases}
+  \sign(x), & |x|>\eta,\\
+  (15u-10u^3+3u^5)/8,\quad u=x/\eta, & |x|\le\eta .
+ \end{cases}
+\]
+On the middle interval $\phi'(x)=15(1-u^2)^2/(8\eta)$. It follows
+that $|\phi|\le1$, that $\phi$ is $C^2$, and that $g_1=\phi'$ satisfies
+\[
+ \norm{g_1'}_\infty\le L_1=8/\eta^2,\qquad
+ |g_1'(x)-g_1'(y)|\le L_2|x-y|,\qquad L_2=15/\eta^3 .
+\]
+The latter bound follows by differentiating on the three pieces and
+using continuity at the endpoints.
+
+\begin{lemma}\label{lem:approx}
+Each $i\in G$ satisfies
+\[
+ \E |Y_i-\phi(T_i)|^2 \le
+ \epsilon:=4(\eta+2\tau)+6\delta/\eta .
+\]
+\end{lemma}
+\begin{proof}
+Let $\psi$ be the identity clipped to the interval
+$[-\eta-2\tau,\eta+2\tau]$. Monotonicity gives
+$b_{ik} D_k\psi(T_i)\ge0$ for each $k$. If $|T_i|\le\eta$, both
+endpoints for every $k$ are in the clipping interval, so each term
+equals $b_{ik}^2$. Therefore
+\[
+ \PP(|T_i|\le\eta)
+ \le\sum_k b_{ik}\E D_k\psi(T_i)
+ =\E[T_i\psi(T_i)]\le\eta+2\tau ,
+\]
+using $\E T_i^2=1$. By \eqref{eq:two}, applied after orienting the
+signs for this row only,
+\[
+ \E(|T_i|-Y_iT_i)=\E|T_i|-z_i
+    \le\alpha-z_i+\tfrac12\sum_k |b_{ik}|^3\le3\delta ,
+\]
+by \eqref{eq:small} and $1+1/(2\cdot0.79^3)<3$.
+On $|T_i|>\eta$ each disagreement of $Y_i$ with $\phi(T_i)$
+costs at least $2\eta$ in this last expectation. The squared error
+is at most four everywhere, proving the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:upper}
+One has $S\le 3\cdot10^{-5}m$.
+\end{lemma}
+
+\begin{proof}
+Put $Q=B^\top\phi(T)$, applying $\phi$ componentwise, and put
+$P_j=\sum_{i\in G}b_{ij}^2g_1(T_i)$. We estimate three errors.
+First, $D_j$ is a contraction in $L^2$, by squaring the two-point
+difference. Thus Lemma~\ref{lem:approx} gives
+\begin{equation}\label{eq:e1}
+ \sum_j\E|D_j(V_j-Q_j)|^2
+ \le \E\norm{V-Q}_2^2\le 2m\epsilon .
+\end{equation}
+Next, $D_j\phi(T_i)$ is $b_{ij}$ times the average of $\phi'$ on the
+interval between the two values of $T_i$, with a zero contribution
+when $b_{ij}=0$. The mean distance to the current endpoint is
+$|b_{ij}|$. Thus
+\[
+ |D_jQ_j-P_j|^2\le L_1^2\left(\sum_{i\in G}|b_{ij}|^3\right)^2
+        \le L_1^2 s_j\sum_{i\in G} b_{ij}^4
+\]
+by Cauchy--Schwarz. Summing \emph{before} bounding the fourth powers
+in \eqref{eq:small} gives
+\begin{equation}\label{eq:e2}
+ \sum_j\E|D_jQ_j-P_j|^2\le2L_1^2 K_4 m .
+\end{equation}
+
+Finally, for fixed $c\in\R^G$ let $W=\sum_i c_i g_1(T_i)$. The same
+interval estimate with $g_1'$ gives
+\[
+ \left|D_k W-\sum_i c_i b_{ik}g_1'(T_i)\right|
+     \le L_2\sum_i |c_i| b_{ik}^2 .
+\]
+The squared norm of the vector of main terms indexed by $k$ is at
+most $2L_1^2\norm{c}_2^2$ by the bound on $B$. For the errors we use
+\[
+ \sum_k\left(\sum_i |c_i| b_{ik}^2\right)^2
+ \le\sum_k s_k\sum_i c_i^2 b_{ik}^2\le2\norm{c}_2^2 .
+\]
+Since $W$ depends only on $X$, the cube Poincar\'e inequality yields
+\[
+ \Var(W)\le\sum_k \E|D_kW|^2
+       \le4(L_1^2+L_2^2)\norm{c}_2^2.
+\]
+Indeed each nonconstant Walsh coefficient squared is counted once
+per index in its support in the sum of derivative energies. Taking
+$c_i=b_{ij}^2$ and summing once again gives
+\[
+ \sum_j\Var(P_j)\le4(L_1^2+L_2^2)\sum_{i,j} b_{ij}^4
+     \le4(L_1^2+L_2^2) K_4 m .
+\]
+
+Bounding $\Var(D_j V_j)$ by $\E|D_j V_j-\E P_j|^2$ and splitting
+through $D_j Q_j$ and $P_j$, we conclude that
+\[
+ S\le3m\left[2\epsilon+(6L_1^2+4L_2^2)K_4\right]
+    \le3\cdot10^{-5}m .
+\]
+For the last step, $\epsilon<4.001\cdot10^{-6}$,
+$K_4<2.03\cdot10^{-45}$ and $6L_1^2+4L_2^2<901\cdot10^{36}$
+by direct substitution.
+\end{proof}
+
+\subsection{Conclusion of the lower bound}
+
+Lemmas~\ref{lem:lower} and~\ref{lem:upper} imply
+$N_*\le3000\cdot3\cdot10^{-5}m=0.09m$. Thus
+Lemma~\ref{lem:columns} gives $0.07m\le4.75H$ and in particular
+$m\le68H$, including when $m=0$. Consequently
+$\sum_i d_i\le H+m\le69H$. By Lemma~\ref{lem:outside},
+\[
+ \sum_i u_i\ge10^{-5}\delta H\ge10^{-41}\sum_i d_i .
+\]
+Adding $\cz\sum_i d_i$ proves the stronger inequality
+\[
+ n-\sum_i z_i^4\ge(\cz+10^{-41})\left(n-\sum_i p_i\right).
+\]
+Now \eqref{eq:credit} proves \eqref{eq:main}.
+
+\section{Two finite permutations}
+
+For a permutation with $L(A)<n$ write
+$R(F)=(n-\sum_i z_i^4)/(n-L(A))$.
+We give a small comparison example first, then the certificate used for
+the upper bound in Theorem~\ref{thm:main}.
+
+\subsection{A seven-coordinate involution}
+
+Index the seven positions by the nonzero vectors of $\mathbb F_2^3$.
+Define
+\[
+ F_7(x)_j=\sign\left(\sum_{i\ne0}(-1)^{i\cdot j}x_i\right).
+\]
+To see that $F_7^2$ is the identity, use oddness to reduce to words
+with at most three negative signs. If $S$ is their set, the sum inside
+the sign is $-1-2\sum_{i\in S}(-1)^{i\cdot j}$. This gives the
+following cases.
+\begin{itemize}
+\item The two constant words are exchanged.
+\item If $S=\{i\}$, the output negatives are the three nonzero vectors
+in $i^\perp$. Conversely, such a triple gives the single negative
+at $i$. This also covers every dependent triple.
+\item If $|S|=2$, the output has exactly two positives, the solutions
+$j$ of $i\cdot j=1$ for both $i\in S$. These two solutions are
+linearly independent and the reverse pair of equations has $S$ as
+its solution set. Oddness gives back the input after the second step.
+\item If $S$ is a basis, the output negatives form the dual basis,
+since precisely those $j$ have a single nonzero pairing with $S$.
+\end{itemize}
+Every correlation has magnitude $\binom63/2^6=5/16$. Thus
+\[
+ R(F_7)=\frac{1-(175/256)^2}{1-5/16}
+       =\frac{34911}{45056}.
+\]
+
+\subsection{The 23-coordinate certificate}\label{sec:cert}
+
+The accompanying file \texttt{checks/VI/orbits.txt} contains $16578$
+pairs of hexadecimal integers. Its SHA-256 digest, with the line break
+below omitted, is
+\begin{center}
+\ttfamily
+569afc549cb3565d772150bc62e9aa9b\\
+8cd08a6860cad0b9147b4844c43679ec
+\end{center}
+The file is part of the proof of this upper bound. Here are full
+instructions for checking it with integer arithmetic.
+
+Put $N=2^{23}$. The binary digits of $0\le x<N$ encode a sign word,
+with bit $j$ of place value $2^j$ set for a positive sign.
+Identify the sites with $\mathbb F_{23}$ and let $P$ be its nonzero
+squares. These are the eleven powers $2^k$ for $0\le k\le10$.
+The group $\Gamma$ of order $506$ moves positions by $j\mapsto aj+b$
+for $a\in P$ and $b\in\mathbb F_{23}$, with optional simultaneous
+reversal of all signs. For each listed pair $(x,y)$ put
+\[
+ F_{23}(\gamma x)=\gamma y\qquad(\gamma\in\Gamma).
+\]
+All unlisted input orbits are fixed pointwise.
+
+For each pair check $0\le x,y<N$ and mark every $\gamma x$ and every
+$\gamma y$ in separate arrays of length $N$. Require that each mark
+on either side be new. The computed arrays agree, each with
+$16578\cdot506=N-140$ marked words. This verifies freeness on listed
+orbits and bijectivity, since the unmarked sets are the same on both
+sides. The resulting map commutes with $\Gamma$, also on the unmarked
+set, which is invariant.
+
+There are three classes $E$ of ordered pairs $(i,j)$ under the affine
+action according as $j-i$ is zero, a nonzero square, or a nonsquare.
+Indeed the ratio of two differences in the same nonzero class belongs
+to $P$. Equivariance implies that $NA_{ij}$ is constant on each class.
+Put $S_E(x,y)=\sum_{(i,j)\in E} y_i x_j$ in sign notation. Then the
+common numerator on class $E$ is
+\[
+ \frac{506\sum_{(x,y)\ \mathrm{listed}} S_E(x,y)
+             +\sum_{x\ \mathrm{unmarked}} S_E(x,x)}{|E|},
+\]
+since $S_E$ is invariant under the simultaneous group action.
+The class sizes are $23,253,253$. In this order the integer results are
+\[
+ (d,u,v)=(-1370020,\ 1359468,\ -1370084).
+\]
+The accompanying \texttt{checks/VI/verify.py} performs these tests.
+The second calculation in \texttt{checks/VI/full\_check.py} builds
+the entire permutation and computes all $529$ correlation numerators
+directly.
+
+The largest magnitude in every row is $|v|/N$. Translation by $5$,
+a nonsquare, attains it simultaneously in all rows. Consequently
+\begin{align*}
+ \ell_{23}&=L(A)/23=|v|/N=342521/2097152,\\
+ w_{23}&=z_i^2=(d^2+11u^2+11v^2)/N^2
+     =2678442019455/4398046511104 .
+\end{align*}
+This proves the upper bound
+\[
+ \kstar\le R(F_{23})=\frac{1-w_{23}^2}{1-\ell_{23}}
+ =\frac{12168761462251888196801791}{16183614500398532130766848}
+ <0.751919<R(F_7).
+\]
+
+\section{Couplings and a finite dual criterion}
+
+We next show why randomization does not change the infimum over
+dimensions. The statement concerns the global infimum, since realizing
+a mixture can require more coordinates.
+
+\begin{proposition}\label{prop:couplings}
+The infimum in \eqref{eq:star} equals the infimum of the same ratio for
+arbitrary couplings of two uniform words with $L(A)<n$.
+\end{proposition}
+
+\begin{proof}
+The matrix $2^n\PP(X=x,Y=y)$ is doubly stochastic, so the coupling is
+a convex combination of permutations by \cite{birkhoff}. Approximate
+the weights by nonnegative multiples of $2^{-k}$ summing to one. Let
+$A^{(k)}$ be the corresponding correlation matrices. Then $A^{(k)}\to A$,
+and the ratio converges by continuity of $L$ and $L(A)<n$.
+
+Use $k$ extra uniform signs $s$ to select the permutations $F_s$
+with the prescribed dyadic weights. The map
+$(x,s)\mapsto(F_s(x),s)$ is bijective. Its correlation matrix is
+$A^{(k)}\oplus I_k$, since conditional on $s$ both original words are
+uniform. The maximal absolute assignment on this block matrix has
+weight $L(A^{(k)})+k$. Indeed any partial matching in a diagonal block
+can be completed without decreasing its weight, and all cross entries
+are zero. Thus the extra coordinates leave numerator and denominator
+unchanged. This proves one inequality and inclusion gives the other.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:main}. A different
+description of its optimal constant can be obtained from finite
+transport duality. Let $\Pset_n$ be the convex hull of signed
+permutation matrices of order $n$, and $\A_n$ the set of matrices $A$
+from all couplings of uniform words of length $n$. Both sets are
+compact and convex. We use the Frobenius inner product.
+
+\begin{proposition}\label{prop:dual}
+For $c\ge0$, the inequality $\kstar\ge c$ holds if and only if for
+every $n$ and every real $n\times n$ matrix $B$ with rows $b_i$ there
+exist $P\in\Pset_n$ and functions $u,v:\Cube_n\to\R$ such that
+\begin{align}
+ u(x)+v(y)&\ge y^\top(4B-cP)x\qquad (x,y\in\Cube_n),\label{eq:point}\\
+ 2^{-n}\sum_{x\in\Cube_n}(u(x)+v(x))
+   &\le n(1-c)+3\sum_i\norm{b_i}_2^{4/3}.\label{eq:mean}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+For any vector $a$,
+\[
+ \norm{a}_2^4=\sup_b\left(4\langle b,a\rangle-3\norm{b}_2^{4/3}\right).
+\]
+This follows from Cauchy--Schwarz and one-variable maximization, with
+equality at $b=\norm{a}_2^2a$. Also $L(A)=\max_{P\in\Pset_n}\langle P,A\rangle$.
+By Proposition~\ref{prop:couplings}, and since $L(A)=n$ forces
+$\sum_i z_i^4=n$, the assertion is equivalent to requiring
+\[
+ \max_{A\in\A_n}\min_{P\in\Pset_n}\langle 4B-cP,A\rangle
+ \le n(1-c)+3\sum_i\norm{b_i}_2^{4/3}
+\]
+for all $n$ and $B$. For each fixed $B$ the expression inside is
+affine in each variable, so minimax \cite{sion} interchanges the
+maximum and the minimum. For fixed $P$ the remaining maximum is over
+couplings, with reward $y^\top(4B-cP)x$. Finite linear programming
+duality \cite{peyre} gives precisely the minimum of the left side of
+\eqref{eq:mean} subject to \eqref{eq:point}. The extrema are attained
+by compactness for $P$ and finite transport duality for the potentials.
+\end{proof}
+
+Thus a test at a fixed $n,B$ is a finite feasibility problem. The
+quantifiers over dimensions and real matrices remain.
+
+\section{The high-noise interpretation}
+
+For $0<r<1$ form $X^{(r)}$ by independently retaining each input
+sign with probability $r$ and otherwise replacing it by an independent
+uniform sign. For a bijection $F$ write
+\begin{align*}
+ B_r(F)&=I(X,X^{(r)})
+              -\sum_i I(F_i(X),F_i(X^{(r)})),\\
+ D(F)&=(n-L(A))/2,\qquad
+ C_2(r)=\inf_{\substack{n,F\\D(F)>0}} B_r(F)/D(F),
+\end{align*}
+where $Y=F(X)$ and $I$ denotes mutual information with natural
+logarithms. The first term is also the mutual information between
+the two recoded words, by bijectivity. The second term retains only
+the same-coordinate observations.
+
+\begin{proposition}\label{prop:limit}
+For every bijection with $D(F)>0$,
+\[
+ (1-r)R(F)\le\frac{B_r(F)}{r^2D(F)}
+                    \le\frac{R(F)}{1-r^2}.
+\]
+In particular $\displaystyle\lim_{r\downarrow0}C_2(r)/r^2=\kstar$.
+\end{proposition}
+
+\begin{proof}
+Two uniform signs with correlation $t$ have mutual information
+\[
+ J(t)=\tfrac12\big((1+t)\log(1+t)+(1-t)\log(1-t)\big).
+\]
+For $F_i$, let $W_k$ be the sum of squared Fourier coefficients at
+degree $k$. The constant coefficient vanishes by balance, and
+$\sum_{k\ge1}W_k=1$ by Parseval. Put $w_i=W_1=z_i^2$.
+Conditioning each Walsh monomial on $X$ multiplies it by $r^k$
+at degree $k$, giving
+\[
+ t_i=\E F_i(X) F_i(X^{(r)})=\sum_{k\ge1}r^k W_k,\qquad
+ w_i\le t_i/r\le w_i+(1-w_i)r.
+\]
+Independence of the coordinate pairs before recoding gives
+$B_r(F)=\sum_i[J(r)-J(t_i)]$. Since $J'(0)=0$ and
+$J''(t)=1/(1-t^2)$,
+\[
+ \tfrac12(r^2-t_i^2)\le J(r)-J(t_i)
+            \le\frac{r^2-t_i^2}{2(1-r^2)} .
+\]
+Now $(1-r)(1-w_i^2)\le1-(t_i/r)^2\le1-w_i^2$ by the bounds above.
+Summing proves the comparison. The factors are uniform over all
+dimensions, so taking infima and then the limit proves the claim.
+\end{proof}
+
+\begin{corollary}
+For $0<r\le1/5$,
+\[
+ \frac{B_r(F_{23})}{D(F_{23})}<0.764r^2<0.770r^2
+              <\frac{B_r(F_7)}{D(F_7)}.
+\]
+\end{corollary}
+
+\begin{proof}
+The series $J(s)=\sum_{k\ge1}s^{2k}/[2k(2k-1)]$ follows by
+integrating $J''$ twice. For the larger example, $t_i\ge0.609r$
+and $\ell_{23}<0.167$ by Section~\ref{sec:cert}. Bounding the tail
+of $J(r)$ after the quadratic term by $r^4/[12(1-r^2)]$ gives
+\[
+ \frac{B_r(F_{23})}{r^2D(F_{23})}
+ \le\frac{1-0.609^2+25r^2/144}{1-0.167}<0.764.
+\]
+
+For $F_7$ all rows are signed copies of majority. The Fourier
+coefficients in odd degrees $1,3,5,7$ of unsigned majority are
+$(5,-1,1,-5)/16$. For example, the coefficient in degree $k$ is
+\[
+ 2^{-7}\sum_{a=0}^k\sum_{b=0}^{7-k}(-1)^a
+  \binom ka\binom{7-k}b\sign(7-2a-2b),
+\]
+by counting negative signs inside and outside the chosen set.
+Even degrees vanish by oddness. Consequently
+\[
+ t_i/r=\frac{175+35r^2+21r^4+25r^6}{256}
+       \le y:=0.6836+0.141r^2 .
+\]
+We have $y\le0.69$ and $y^2\le0.6836^2+0.195r^2$. Keeping the
+first two terms in $J(r)-J(t_i)$ gives
+\[
+ \frac{B_r(F_7)}{r^2 D(F_7)}
+ \ge\frac{16}{11}\left[1-0.6836^2-0.195r^2
+                     +\frac{r^2}{6}(1-0.69^4)\right]>0.770,
+\]
+using $r^2\le1/25$.
+\end{proof}
+
+\section{Open questions}
+
+The lower bound separates the simultaneous problem from the sharp
+single-row inequality. It leaves a substantial interval for $\kstar$.
+Is the infimum attained by a permutation in finite dimension? Could
+one control the signs of the derivative fluctuations more directly
+to narrow the interval? A further question is whether the assignment
+step \eqref{eq:credit} incurs an unavoidable loss near the optimum.
+The proof of the uniform increment used only the cubic sum at that step.
+
+\paragraph{Verification.}
+The proof of the lower bound is analytic. The companion Lean~4
+module \texttt{SharpRow} verifies the polynomial comparison used in the
+scalar estimate. In \texttt{Bridges}, the theorem
+\texttt{IndiciosPrincipal.jointBound} derives \eqref{eq:main}
+from explicit hypotheses including the scalar Stein estimate, the
+column variance bounds and the assignment inequality. The derivation
+of those hypotheses from the joint law remains in the written proof.
+The script \texttt{checks/CheckRow.py} checks both coefficient lists
+by exact interpolation. The upper bound uses the supplied table,
+verified by two separate computations described in Section~4.
+
+\begin{thebibliography}{9}
+
+\bibitem{fkn}
+E.~Friedgut, G.~Kalai and A.~Naor.
+\href{https://doi.org/10.1016/S0196-8858(02)00024-6}{Boolean functions
+whose Fourier transform is concentrated on the first two levels}.
+\emph{Advances in Applied Mathematics} \textbf{29} (2002), 427--437.
+See also the authors' revised proof, \arx{2105.03246}.
+
+\bibitem{kst}
+H.~K\"onig, C.~Sch\"utt and N.~Tomczak-Jaegermann.
+\href{https://doi.org/10.1515/crll.1999.511.1}{Projection constants of
+symmetric spaces and variants of Khintchine's inequality}.
+\emph{Journal f\"ur die reine und angewandte Mathematik}
+\textbf{511} (1999), 1--42.
+
+\bibitem{narang}
+I.~Narang and M.~Ju.
+Sharp inner product correlations for hypercube bijections.
+Preprint, \arx{2509.00716v2}.
+
+\bibitem{odonnell}
+R.~O'Donnell.
+\emph{Analysis of Boolean Functions}.
+Cambridge University Press, 2014. Revised edition, \arx{2105.10386}.
+
+\bibitem{peyre}
+G.~Peyr\'e.
+\href{https://www.gpeyre.com/ot4ml/compact/CourseOT-compact.pdf}{Optimal
+Transport for Machine Learners}. Compact teaching notes, 2026,
+Proposition~5.2.
+
+\bibitem{ross}
+N.~Ross.
+Fundamentals of Stein's method.
+\emph{Probability Surveys} \textbf{8} (2011), 210--293.
+\arx{1109.1880}.
+
+\bibitem{sion}
+M.~Sion.
+\href{https://doi.org/10.2140/pjm.1958.8.171}{On general minimax theorems}.
+\emph{Pacific Journal of Mathematics} \textbf{8} (1958), 171--176.
+
+\bibitem{birkhoff}
+C.~Stein, with notes by S.~Sinha.
+\href{https://www.columbia.edu/~cs2035/courses/ieor8100.F16/lec4.pdf}{Scheduling
+Algorithms, Lecture~4}. Columbia University, 2016, Theorem~2.
+
+\bibitem{yu}
+L.~Yu.
+A sharp small-coefficient variant of Khintchine's inequality and the
+sharp $\pi/2$ theorem. Preprint, \arx{2608.29703}.
+
+\end{thebibliography}
+\end{document}

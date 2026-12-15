@@ -1,0 +1,875 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=28mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{14,85,97}
+\hypersetup{colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink}
+\raggedbottom
+\widowpenalty=6000
+\clubpenalty=6000
+\hypersetup{pdftitle={Quantitative rigidity for recodings of product Markov chains}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\unif}{\mathsf U}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\Frob}{\mathrm F}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\hspace{0.24em}#1}}
+\title{Quantitative rigidity for recodings\\of product Markov chains}
+\author{}
+\makeatletter
+\def\ps@indicios{%
+  \let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@oddhead{\small\sffamily\color{ink}\textbf{Indicios\enspace / \enspace A}\quad Rigidity for product Markov chains\hfil\thepage}%
+  \let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{indicios}
+\date{\small\sffamily\color{ink}Indicios\enspace / \enspace A \qquad Working draft \qquad 14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A bijection of a product space preserves the mutual information between consecutive states of a Markov chain. How much can be recovered by observing corresponding sites separately? Consider independent copies of a doubly stochastic transition on a prime alphabet, with connected bipartite support graph. We prove that the information missed controls the expected Hamming distance of the bijection from a coordinate permutation with separate relabelings if and only if no two symbols have both identical rows and identical columns. The coefficient is independent of the number of sites. We give a finite procedure for computing a positive bound. The proof uses both time directions and an arithmetic argument on a common partition that permits coincidences among products of eigenvalues. A second proof applies to symmetric positive definite transitions with positive entries on arbitrary alphabets when a simple leading nonconstant eigenvector separates the symbols. For a specified three-state transition this gives the coefficient $1/16000$ in nats.
+\end{abstract}
+
+\section{The identification problem}\label{sec:intro}
+
+Suppose that the names of all states of a product system have been changed. Under a uniform stationary law, every possible naming gives the same distribution at a single time. Two consecutive observations carry additional information. We ask whether a naming that preserves nearly all of this information site by site must nearly preserve the original coordinates.
+
+Let $[q]=\{1,\ldots,q\}$, where $q\ge 2$, and let $K$ be a symmetric stochastic matrix on $[q]$. In the first result and unless stated otherwise, $K$ has strictly positive entries and is positive definite. Start $X$ uniformly on $[q]^n$ and draw $Y$ from $T(X,\cdot)$, where $T=K^{\otimes n}$. For a bijection $F$ of $[q]^n$, write $U=F(X)$ and $V=F(Y)$. With natural logarithms define
+\begin{align}
+ B(F)&=I(X;Y)-\sum_{i=1}^n I(U_i;V_i), \label{eq:B}\\
+ D(F)&=\min_{\pi,\sigma_1,\ldots,\sigma_n}
+ \sum_{i=1}^n \Pr\{U_i\ne \sigma_i(X_{\pi(i)})\}.\label{eq:D}
+\end{align}
+Here $\pi$ is a permutation of $[n]$ and each $\sigma_i$ a permutation of $[q]$. The choice is fixed before the word is sampled. Both quantities are totals. Dividing both by $n$ gives loss and distance per site.
+
+\begin{theorem}[Effective rigidity]\label{thm:main}
+Suppose $q$ is prime. There exists $c(K)>0$ such that
+\begin{equation}\label{eq:main}
+ B(F)\ge c(K) D(F)
+\end{equation}
+for every $n\ge1$ and every bijection $F$ of $[q]^n$. There is a terminating procedure to produce a positive rational lower bound for the best coefficient given arbitrarily accurate rational enclosures of the entries of $K$. For rational entries one can use a recursion without enumerating functions on product spaces.
+
+For any positive rational $m$ and $\kappa$, a single positive rational coefficient can be computed for all such $K$ with every entry at least $m$ and every eigenvalue at least $\kappa$.
+\end{theorem}
+
+We also characterize a larger class of transitions. For any doubly stochastic matrix $L$, let $B_L$ denote \eqref{eq:B} with transition $L^{\otimes n}$. The distance $D$ depends only on $F$ and the uniform law. Put
+\begin{equation}\label{eq:directed-separation}
+ \Delta(L)=\min_{a\ne b}\left(
+ \norm{L_{a*}-L_{b*}}_2^2+\norm{L_{*a}-L_{*b}}_2^2\right).
+\end{equation}
+The bipartite support graph joins row $a$ and column $b$ exactly when $L_{ab}>0$.
+
+\begin{theorem}[Two time directions]\label{thm:directed}
+Let $q$ be prime and $L$ doubly stochastic with connected bipartite support graph. A positive coefficient $c(L)$ satisfying $B_L(F)\ge c(L)D(F)$ for all $n,F$ exists if and only if $\Delta(L)>0$. Equivalently, no two distinct letters may have both the same row and the same column. In particular the criterion applies to every strictly positive doubly stochastic matrix.
+
+Under the sufficient conditions one can compute a coefficient from arbitrarily accurate rational enclosures, and without enumerating tables for rational inputs. A uniform positive coefficient can be computed given positive rational lower bounds on all entries and on $\Delta(L)$.
+\end{theorem}
+
+\begin{theorem}[A separated eigenvector]\label{thm:simple}
+For any $q\ge2$, suppose the largest eigenvalue of $K$ on the orthogonal complement of the constants is simple and an associated eigenvector takes $q$ distinct values. Then \eqref{eq:main} holds with an explicit positive coefficient given in Section~\ref{sec:simple}. In particular, for
+\begin{equation}\label{eq:ternary}
+ K=\frac{1}{20}
+ \begin{pmatrix}
+ 14&4&2\\4&11&5\\2&5&13
+ \end{pmatrix}
+\end{equation}
+one may take $c(K)=1/16000$.
+\end{theorem}
+
+We make no claim of optimality. All three results imply exact identification at $B=0$, since each input word has positive probability. Conversely, coordinate permutations and separate alphabet permutations preserve all the information in \eqref{eq:B}. When $n=1$, both quantities vanish.
+
+\subsection{Mechanism of the proofs}
+
+Small total loss makes most one-site predictions close to functions of the current value of the same output. This controls sites that already approximate an input. For the others we compare information at a common, longer time. We use an upper bound on the sum of the deficits across sites and allow an individual deficit to have either sign.
+
+For Theorem~\ref{thm:main} we first study a finite function of the input whose next-value law depends only on its current value. Such a function may record exactly the same coarse observation as one input site. Removing this common observation exposes a spectral gap. A count of the minimizers of a sum of two functions is the step that uses primality. To reach this exact setting from approximate prediction, we group output symbols with similar transition rows and localize the resulting observation on finitely many inputs. We choose the separation scale before the error tolerance needed for the resulting finite tests. This order gives a terminating algorithm.
+
+Theorem~\ref{thm:directed} uses two symmetric kernels, obtained by taking a step forward and backward or backward and forward. Either can have identical rows even when $\Delta(L)>0$. Applying the proof to a common partition for both kernels lets the time directions distinguish different pairs of letters.
+
+Theorem~\ref{thm:simple} uses a different way to identify a site. A scalar function of one output lying near the leading eigenspace is close to a sum of independent variables. A polynomial vanishing on its values forces one large coefficient. Ordering the possible values along this input then gives a fixed relabeling. A fourth-moment argument sharpens the estimate for \eqref{eq:ternary}.
+
+\subsection{Related questions}
+
+Information projection onto product transitions is studied by Choi, Wang and Wolfer~\cite{CWW}. Our question concerns how the projection error constrains a change of coordinates. Painsky, Rosset and Feder~\cite{PRF} consider finite-alphabet independent component analysis. Temporal dependence as a source of identifiability in nonlinear independent component analysis appears in Hyv\"arinen and Morioka~\cite{HM}. Here the complete stationary law at either time is invariant under all bijections. The objective compares the same labeling at the two times, in the population law.
+
+Grouping states by their transition probabilities is related to lumpability and approximate aggregation~\cite{Buchholz,GT}. Product chains admit many exact lumpings, including the constructions studied by D'Angeli and Donno~\cite{DD}. We impose output frequencies that are integer multiples of $1/q$ and compare the induced transition with one copy of the original chain. The common observation of two finite variables is the common part in the sense of G\'acs and K\"orner~\cite{GK}.
+
+The use of independent copies and a finite cutoff also occurs in non-interactive simulation~\cite{DMN,HW}. There the output law is the object to approximate. Here the output functions form one bijection, and the conclusion constrains the functions themselves. Our localization argument is related to low-degree rigidity on product spaces~\cite{FKN,RS}. We give the needed bounds directly, including their dependence on the one-site data.
+
+For an exact graph-theoretic comparison, X.~Wang~\cite{XW} studies automorphisms of direct products of connected twin-free bipartite graphs. Our criterion refers to the numerical transition probabilities. In particular, all strictly positive transitions have the same complete bipartite support, while their values of $\Delta(L)$ can differ.
+
+\section{Information at one and at several steps}\label{sec:budgets}
+
+Let $X^{(s)}$ be the stationary chain with transition $T$ and $X^{(0)}=X$. For one output $G=F_i$, set
+\[
+ R_t(a,b)=\Pr\{G(X^{(t)})=b\mid G(X)=a\},\qquad S=R_1.
+\]
+Each $R_t$ is symmetric and stochastic, since the original chain is reversible and the output letter uniform. We do not assume the output process is Markov. Let $e_G$ be the row vector of the $q$ symbol indicators of $G$. Acting on each entry, $T e_G$ is the law of the next output given the full input. Write
+\begin{equation}\label{eq:residual}
+ E(G)=\E\norm{T e_G-e_G S}_2^2,\qquad
+ e(G)=\min_{j,\sigma}\Pr\{G(X)\ne\sigma(X_j)\}.
+\end{equation}
+The vector norm here is Euclidean. Function norms and inner products on word spaces and on the alphabet use the uniform probability measure. We use the Frobenius norm $\norm{\cdot}_{\Frob}$ for matrices with their ordinary entries.
+
+For a doubly stochastic $q$ by $q$ matrix $M$ set
+\[
+ \cI(M)=q^{-1}\sum_{a,b} M_{ab}\log(qM_{ab})
+\]
+with $0\log0=0$. This is the mutual information of the joint law $M/q$. Define $g_t(G)=\cI(K^t)-\cI(R_t)$.
+
+\begin{lemma}\label{lem:budgets}
+For every positive integer $t$,
+\begin{equation}\label{eq:budgets}
+ \sum_{i=1}^n E(F_i)\le B(F),\qquad
+ 0\le \sum_{i=1}^n g_t(F_i)\le tB(F).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both $U$ and $V$ are uniform words. Since $F$ is bijective, $B$ is the divergence of the law of $(U,V)$ from the product of its $n$ pair marginals. Conditional on $U$, or equivalently on $X$, insert the product of the true conditional marginal laws of the $V_i$ into the likelihood ratio. The contribution due to their conditional dependence is nonnegative. The remaining sum is
+\[
+ \sum_i \E\KL\bigl(T e_{F_i}(X)\,\|\,e_{F_i}(X)S_i\bigr),
+\]
+where $S_i$ denotes $S$ for output $i$. For probability vectors $p,p'$,
+$\norm{p-p'}_2^2\le \norm{p-p'}_1^2/2\le\KL(p\|p')$.
+The first inequality follows by separating positive and negative differences. For the second, project onto the event $p>p'$ and use the curvature $1/[x(1-x)]\ge4$ of binary relative entropy as a function of its first parameter. This proves the first bound.
+
+The recoded word process is Markov. Its stationary path law up to time $t$ has divergence $tB$ from the product of stationary chains with transitions $S_i$. Indeed the initial laws coincide, and each of the $t$ conditional divergence terms averages to $B$. Project to the two endpoints and split the divergence at the product of the true endpoint pair marginals. The first term is $\sum_i g_t(F_i)$ by the same uniformity argument, and the other terms are nonnegative pair divergences.
+\end{proof}
+
+\section{Outputs close to a relabeled input}\label{sec:close}
+
+For the proof of Theorem~\ref{thm:main}, fix positive bounds
+\begin{equation}\label{eq:base}
+ \lambda_{\max}(K|_{\one^\perp})\le\rho<1,\quad
+ K_{ab}\ge m_0,\quad
+ \min_{a\ne a'}\norm{K_{a*}-K_{a'*}}_2^2\ge b>0 .
+\end{equation}
+Strict positivity gives the spectral upper bound, and invertibility ensures distinct rows. We may choose all three bounds rational. Choose an integer $s\ge0$ with $8q^2\rho^{2\cdot2^s}\le1$ and set $\nu=2^{-s-1}$.
+
+\begin{lemma}[Small supports]\label{lem:small}
+Let $\mathcal T$ be any tensor power of $K$ or of $K\otimes K$. If $|f|\le1$ and $\Pr(f\ne0)=p$, then
+\begin{equation}\label{eq:small}
+ \norm{\mathcal T f}_2^2\le p^{1+\nu}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a single factor let $M$ denote its $2^s$th power. If $g$ is centered with variance $v$, then $z=Mg$ is centered and
+$\norm{z}_\infty^2\le q^2\rho^{2\cdot 2^s}v\le v/8$.
+This uses the product eigenbasis for the paired factor. For any constant $c$, expanding the fourth power and bounding $4|cz^3|\le2c^2z^2+2z^4$ yields
+\[
+ \E(c+z)^4\le c^4+8c^2\E z^2+3\E z^4\le(c^2+v)^2.
+\]
+The bound from $L^2$ to $L^4$ tensorizes. In two variables, apply the first operator at fixed second variable, interchange the mixed norms by
+$\norm{h}_{L_y^4(L_x^2)}\le\norm{h}_{L_x^2(L_y^4)}$
+and apply the second bound at fixed first variable. Iteration and duality therefore give
+$\norm{\mathcal T^{2^s}f}_2\le\norm{f}_{4/3}\le p^{3/4}$.
+For a symmetric $R$, $\norm{Rf}_2^2\le\norm{f}_2\norm{R^2 f}_2$. Descending $s$ times and using $\norm{f}_2\le\sqrt p$ gives \eqref{eq:small}.
+\end{proof}
+
+Define the threshold and slope bound
+\begin{equation}\label{eq:close}
+ a_0=\min\{1/(4q),(b/16)^{1/\nu}\},\qquad C=1+\log q+|\log m_0|.
+\end{equation}
+Call $G$ close if $e(G)\le a_0$ and distant otherwise.
+
+\begin{lemma}\label{lem:close}
+Every close output satisfies $e(G)\le 8E(G)/b$ and $g_t(G)\ge-4Ce(G)$ for every $t\ge1$. If $N$ outputs are distant, then $D\le 8B/b+N$.
+\end{lemma}
+
+\begin{proof}
+Write $e=e(G)$ and take $H=\sigma(X_j)$ achieving the minimum. Its relabeled transition is $K'$. Let $W=e_G S$. On $\{G\ne H\}$ compare $K'(H,\cdot)$ with $K'(G,\cdot)$ through $W$. On every fiber of $G$ the cost $\norm{W-K'(G,\cdot)}_2^2$ is constant. The mass of incorrect predictions on that fiber is at most $e\le1/(4q)$ and that of correct predictions at least $1/q-e$. Thus the second cost on errors is bounded in expectation by the first cost on correct predictions. Hence
+\[
+ b e\le 2\E\norm{K'(H,\cdot)-W}_2^2
+ \le 4E(G)+4\E\norm{T(e_H-e_G)}_2^2 .
+\]
+Each indicator difference is supported on a set of probability at most $e$, and those probabilities sum to $2e$. Lemma~\ref{lem:small} gives $be\le4E(G)+8e^{1+\nu}$, proving the first bound.
+
+Couple $G$ and $H$ at times zero and $t$ using the same underlying path. The pair laws have $\ell^1$ distance at most $4e$. Every entry of $(K')^t$ is at least $m_0$. The slope of the secant of $x\log(qx)$ between $x\in[0,1]$ and $y\in[m_0,1]$ lies between $\log(qy)$ and $1+\log q$ by convexity. Thus the two informations differ by at most $4Ce$.
+
+Two close outputs using the same input, after undoing the two relabelings, would agree with probability at least $1-2a_0>1/q$. Their independence rules this out. Extend the close matches arbitrarily to a permutation of the inputs, and use Lemma~\ref{lem:budgets}.
+\end{proof}
+
+\section{The first missing direction of an exact factor}\label{sec:exact}
+
+We allow a coarse variable to have nonuniform probabilities. The arithmetic of those probabilities will rule out equality in a spectral comparison.
+
+\begin{definition}\label{def:table}
+Let $\cC$ be a partition of $[q]$ and let $m_C=|C|$ for $C\in\cC$. A table $Z:[q]^k\to\cC$ is \emph{balanced} if $\Pr(Z=C)=m_C/q$ under the uniform law. Write $L(C,D)$ for its one-step conditional probability of going to $D$ given that the current value is $C$, with the chain started uniformly. The table is \emph{lumpable} if
+\begin{equation}\label{eq:lump}
+ K^{\otimes k}e_Z=e_Z L
+\end{equation}
+at every word. Its \emph{split transition} on $[q]$ is
+\[
+ S_Z(a,b)=L(C,D)/m_D\qquad(a\in C,\ b\in D).
+\]
+A table is \emph{trivial} if every class is a singleton and the labels are a permutation of a single input. We allow $k=0$, using the one-point word space.
+\end{definition}
+
+Reversibility gives $m_C L(C,D)=m_D L(D,C)$ for any balanced table, so $S_Z$ is symmetric and stochastic. It vanishes on vectors with zero sum in every class. Any eigenvector at a nonzero eigenvalue is constant within each class. Under \eqref{eq:lump} the corresponding function of $Z$ is an eigenfunction of $K^{\otimes k}$ at that eigenvalue. Thus $S_Z$ is positive semidefinite in this case, its constants are its entire eigenspace at one, and its other eigenvalues are bounded above by $\rho$.
+
+\begin{proposition}\label{prop:exact}
+For prime $q$ there exist $t\ge1$ and $\gamma>0$, depending only on $K$, such that for every balanced, lumpable, nontrivial table on any number of inputs,
+\begin{equation}\label{eq:gap}
+ \cI(K^t)-\cI(S_Z^t)\ge 2\gamma .
+\end{equation}
+\end{proposition}
+
+\subsection{The common partition}
+
+From $Z$ generate a uniform output letter $A$ by selecting a label uniformly in its class, conditionally independently of the word given $Z$. For an input position $j$ form the bipartite support graph of $(X_j,A)$, with an edge for every pair of positive probability. A pair of functions of $X_j$ and $A$ agrees almost surely precisely when the two functions assign the same common value throughout each connected component. The uniform marginals give equal numbers of input and output labels in each component.
+
+Choose a position having more than one component if possible, and otherwise any position. When $k=0$, first append an unused input and keep $Z$ constant. Relabel the output alphabet so that the components agree on the two copies of $[q]$. Write $P$ for orthogonal projection by averaging over these components, and $S_Z$ for the aligned transition. Simultaneous permutation of its rows and columns preserves mutual information. The common partition is coarser than the split classes on the output side because all labels of any one class have identical neighbors. It cannot be discrete for a nontrivial table.
+
+Let $u$ be any function constant on each common component. The functions $u(X_j)$ and $u(A)$ agree on every allowed pair, and the second is a deterministic function of $Z$. Apply the product transition to this function of the word. The first expression gives $(Ku)(X_j)$. The second gives $(S_Z u)(A)$, by \eqref{eq:lump}. The two images therefore still agree on the graph. They are equal as aligned vectors and constant on common components. In particular,
+\begin{equation}\label{eq:commute}
+ KP=S_ZP,\qquad PK=KP,\qquad PS_Z=S_ZP ,
+\end{equation}
+where commutation follows by self-adjointness.
+
+\subsection{A divisibility argument}
+
+\begin{lemma}\label{lem:missing}
+Let $\beta$ be the largest eigenvalue of $K$ on $\ker P$. Then every eigenvalue of $S_Z$ on $\ker P$ is strictly smaller than $\beta$.
+\end{lemma}
+
+\begin{proof}
+The space $\ker P$ is nonzero, and $\beta>0$. Suppose $v\in\ker P$ is a nonzero eigenvector of $S_Z$ at $\lambda\ge\beta$. Pull $v$ back to the nonconstant word function $H=v(A)$ and write the chosen input as $x$ and the remaining $\ell$ inputs as $z$. In a one-site eigenbasis of $K$ adapted to $P$, expand
+\[
+ H(x,z)=\sum_s u_s(x)h_s(z),\qquad
+ \mu_s K^{\otimes\ell}h_s=\lambda h_s,\qquad Ku_s=\mu_s u_s.
+\]
+If $\mu_s<\lambda$ then $h_s=0$ by contraction. If $\mu_s=\lambda$, $h_s$ is constant since the eigenspace of the product at one consists of constants. If $\mu_s>\lambda$, $u_s$ is constant on each common component by the definition of $\beta$. Thus on any one component $C$ of the input alphabet,
+\begin{equation}\label{eq:additive}
+ H(x,z)=f(x)+g_C(z),\qquad x\in C .
+\end{equation}
+
+The number of occurrences of any value $h$ of $H$ on $C\times[q]^\ell$ is
+\[
+ q^{\ell+1}\Pr(X_j\in C,H=h)
+ =q^\ell\,\#\{a\in C:v(a)=h\}.
+\]
+Here we used the component identity and the uniform law of $A$. In particular, the minimum in \eqref{eq:additive} has multiplicity divisible by $q^\ell$. This multiplicity is the product of the numbers of minimizers of $f$ on $C$ and $g_C$ on $[q]^\ell$. If $C$ is proper, the first count is between one and $q-1$ and hence coprime to $q^\ell$. The second must be $q^\ell$.
+
+If there is more than one component this argument applies to every component. Then $H$ depends only on $x$, so $v(A)$ is common and $v\in\operatorname{ran}P$, a contradiction. If every position has just one component, choose a position on which $H$ depends and repeat the expansion there. In this case $\beta$ is the largest nonconstant eigenvalue of $K$, and all stronger one-site modes are constant. On the whole alphabet $f$ in \eqref{eq:additive} must be nonconstant, so it still has at most $q-1$ minimizers. The same count gives a nonconstant common function, again impossible.
+\end{proof}
+
+\begin{example}
+The kernel with rows $(13,7,4),(7,13,4),(4,4,16)$ divided by $24$ has nonconstant eigenvalues $1/2$ and $1/4$. Two leading modes on different sites produce the second eigenvalue, and a leading vector $(1,1,-2)$ fails to distinguish two symbols. The proof of Lemma~\ref{lem:missing} allows precisely this type of equality. It only uses strict comparison for the terms contributing to $g_C$.
+\end{example}
+
+\subsection{Comparing powers after projection}
+
+\begin{proof}[Proof of Proposition~\ref{prop:exact}]
+Fix $0<\kappa\le\lambda_{\min}(K)$. There is $R<1$ such that for every eigenvalue $\mu$ of $K$ and every product $\lambda$ of one-site eigenvalues strictly below $\mu$ we have $\lambda\le R\mu$. Indeed a product of $l$ nonconstant factors is at most $\rho^l$. Take the maximum of $\rho$ and the finitely many eligible ratios with numerator at least $\rho\kappa$. By Lemma~\ref{lem:missing}, every eigenvalue of $S_Z$ in $\ker P$ is at most $R\beta$.
+
+Choose $t\ge1$ so that $q\rho^t\le1/2$ and $qR^{2t}\le1/6$. By \eqref{eq:commute}, the two powers $K^t$ and $S_Z^t$ have the same block average $M=K^tP=S_Z^tP$. Indeed $M=PK^tP=PS_Z^tP$. The entries of the two powers differ from $1/q$ by at most $\rho^t$, by the spectral theorem off constants. The same holds for their block average. Taylor expansion of $\cI$ about $M$ has zero linear term for each power, since the derivative is constant on each block and each residual has sum zero there. Throughout the two segments the scalar second derivative $1/(qx)$ is between $2/3$ and $2$. Therefore
+\begin{align*}
+ \cI(K^t)-\cI(S_Z^t)
+ &\ge \tfrac13\norm{K^t-M}_{\Frob}^2-\norm{S_Z^t-M}_{\Frob}^2\\
+ &\ge (\tfrac13-qR^{2t})\beta^{2t}\ge \kappa^{2t}/6 .
+\end{align*}
+The lower residual bound uses an eigenvector at $\beta$ in $\ker P$, and the upper bound sums at most $q$ squared eigenvalues of the residual power. Take $\gamma=\kappa^{2t}/12$.
+\end{proof}
+
+\section{From a small prediction error to a finite table}\label{sec:local}
+
+For a single output $G$ we will select a partition of its alphabet by the distances between the rows of $S$. In this section fix a partition $\cC$ with
+\begin{itemize}
+\item within-class Euclidean row distances at most $r$,
+\item between-class Euclidean row distances greater than $d$,
+\end{itemize}
+where $0<d\le1$ and $0<r\le d/(8q)$. The second condition is vacuous for a single class. Write $Z$ for the class of $G$. Its frequencies are $|C|/q$. Let $L$ denote its one-step conditional matrix and $P_{\cC}$ the averaging projection on the classes of $\cC$. With $S^0=P_{\cC}SP_{\cC}$, we have $S^0(a,b)=L(C,D)/|D|$ for $a\in C$, $b\in D$.
+
+\begin{lemma}\label{lem:group}
+The rows of $L$ belonging to distinct classes are separated in Euclidean norm by at least $d/2$. Moreover
+\begin{equation}\label{eq:group}
+ \norm{S-S^0}_{\Frob}\le 2\sqrt q\,r,\qquad
+ \E\norm{T e_Z-e_Z L}_2^2\le \xi,\qquad
+ \xi=q(E(G)+r^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Averaging rows within their classes gives $\norm{(\Id-P_{\cC})S}_{\Frob}\le\sqrt q\,r$. Symmetry gives the transpose bound for averaging columns. Thus the first estimate holds. The rows of $S^0$ on different classes differ by at least $d-4\sqrt q\,r\ge d/2$. Splitting each component of a probability vector into equal parts contracts the Euclidean norm of differences. This proves the claim for $L$.
+
+Project $T e_G$ first onto functions of $G$ and then onto functions of $Z$. The squared errors of the two successive projections add by orthogonality. The first is $E(G)$ and the second is at most $r^2$, by the diameter assumption on the rows of $S$. Summing vector entries within each destination class commutes with both projections, and this summation has squared operator norm at most $q$. The resulting predictor is $e_Z L$.
+\end{proof}
+
+For this exterior scale $d$ define
+\begin{equation}\label{eq:cutoffs}
+ u=(d^2/32)^{1/\nu},\qquad p_*=\frac{64\xi}{d^2},\qquad
+ M=\left\lceil\frac{32}{(1-\rho^2)d^2u}\right\rceil.
+\end{equation}
+The bound $M$ is fixed by $d$ and the one-site contraction data. It is independent of the accuracy $r$ and the error $E(G)$.
+
+\begin{lemma}[Localization]\label{lem:local}
+If $p_*<u/2$, there is a table $Z'$ on at most $M$ input sites, with values in $\cC$, such that $\Pr(Z\ne Z')\le p_*$. If in addition
+\begin{equation}\label{eq:count}
+ p_*<\min\{q^{-M-1},a_0\},\qquad e(G)>a_0,
+\end{equation}
+then $Z'$ is balanced and nontrivial. For its actual one-step class transition $L'$,
+\begin{equation}\label{eq:table-error}
+ \cD(Z'):=\E\norm{T e_{Z'}-e_{Z'} L'}_2^2\le12p_*+3\xi .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $J\subseteq[n]$, resample its coordinates independently to get $X^J$. Set
+\[
+ p_J=\Pr\{Z(X)\ne Z(X^J)\},\qquad
+ w_J=\E\norm{(T e_Z)(X)-(T e_Z)(X^J)}_2^2 .
+\]
+Lemma~\ref{lem:group} and two applications of the squared triangle inequality give the first of the bounds
+\begin{equation}\label{eq:resample}
+ \frac{d^2}{4}p_J\le2w_J+8\xi,\qquad w_J\le2p_J^{1+\nu}.
+\end{equation}
+For the second take two independent words and swap their entries at $J$. The product transition on pairs commutes with this swap. Apply Lemma~\ref{lem:small} to the difference of each class indicator on the first word before and after the swap. The support probabilities sum to $2p_J$ and individually do not exceed $p_J$. This argument uses the coarse indicators throughout. The original labels could disagree even when the coarse variables coincide.
+
+If $p_J\le u$, \eqref{eq:resample} implies $p_J\le p_*$. For a singleton with $p_{\{j\}}>u$, the first inequality gives $w_{\{j\}}>d^2u/16$. On the other hand
+\[
+ \sum_{j=1}^n w_{\{j\}}\le2\sup_{l\ge1}l\rho^{2l}\le 2/(1-\rho^2).
+\]
+Indeed in the tensor eigenbasis, resampling one site counts twice the squared coefficients using that site. Before resampling, $T$ has multiplied a coefficient with $l$ nonconstant factors by at most $\rho^l$, and the sum of all squared coefficients of $e_Z$ is one. The last bound follows by summing a geometric progression.
+
+Keep the at most $M$ sites with $p_{\{j\}}>u$. Insert the other sites successively into a resampling set starting from the empty set. At any step with $p_J\le p_*$, resampling one additional site increases the discrepancy by at most its singleton probability. This follows by a union bound, since the current resampled word is uniform. That probability is itself at most $p_*$, so the new discrepancy is below $u$ and hence at most $p_*$. At the end freeze the resampled coordinates at a fixed choice with error at most the average. This gives $Z'$.
+
+If $Z'$ uses $k\le M$ inputs, its class frequencies have denominator dividing $q^k$. Their discrepancies from the frequencies $|C|/q$ are at most $p_*<q^{-M-1}$, forcing equality. This also holds for $k=0$. A trivial table would predict $G$ up to relabeling with error at most $p_*<a_0$. Finally, the optimal predictor $e_{Z'}L'$ has no greater error than $e_{Z'}L$. Split the latter error through $Te_Z$ and $e_Z L$. The three expected squared differences are at most $2p_*,\xi,2p_*$, using contraction and the squared diameter two of a probability simplex. This proves \eqref{eq:table-error}. For a table on $k$ sites, its residual is unchanged if computed with $K^{\otimes k}$ alone.
+\end{proof}
+
+\begin{lemma}[Transferring the lag]\label{lem:transfer}
+Under the hypotheses of Lemma~\ref{lem:local} including \eqref{eq:count}, for every $t\ge1$,
+\begin{equation}\label{eq:transfer}
+ \abs{\cI(R_t)-\cI(S_{Z'}^t)}
+ \le 2q\sqrt{t\bigl(\sqrt{qE(G)}+2\sqrt q\,r+4p_*\bigr)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\bar d(A,B)=q^{-1}\sum_{ab}|A_{ab}-B_{ab}|$. Telescoping $T^t e_G-e_G S^t$ gives at most $t\sqrt{E(G)}$ in the function norm with Euclidean values. Each term is a contraction of $Te_G-e_GS$ by powers of $T$ and $S$ on the two sides. Conditioning on $G$ and passing to the vector $\ell^1$ norm give $\bar d(R_t,S^t)\le t\sqrt{qE(G)}$.
+
+Also $\bar d(S,S^0)\le \norm{S-S^0}_{\Frob}$. Couple $Z$ and $Z'$ at both endpoints of a single step and then split each class uniformly, using identical split labels when the classes agree. This gives $\bar d(S^0,S_{Z'})\le4p_*$. Left and right multiplication by doubly stochastic matrices contract $\bar d$. Telescoping the powers therefore bounds $\bar d(R_t,S_{Z'}^t)$ by the expression under the outer square root in \eqref{eq:transfer}.
+
+For $x,y\in[0,1]$ we have $|x\log x-y\log y|\le2\sqrt{|x-y|}$, since $u^2\log(u^2)$ has derivative of absolute value at most two there. Apply this bound to the two joint laws, whose single-time marginals are uniform, and sum over their $q^2$ entries using Cauchy--Schwarz.
+\end{proof}
+
+\section{A finite procedure for prime alphabets}\label{sec:eff}
+
+\subsection{Construction of the coefficient}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, existence]
+Choose $t,\gamma$ as in Proposition~\ref{prop:exact}. Set $d_0=1$ and $J_0=q(q-1)/2$. At each index $i$ from zero through $J_0$, put $d=d_i$ and compute $u$ and $M$ using \eqref{eq:cutoffs}. For this $M$ there is a rational $\lambda_i>0$ such that for every balanced nontrivial table $Z'$ on at most $M$ inputs, over every partition of $[q]$, we have
+\begin{equation}\label{eq:test}
+ \cD(Z')>\lambda_i
+ \quad\text{or}\quad
+ \cI(K^t)-\cI(S_{Z'}^t)>3\gamma/2.
+\end{equation}
+Indeed, $\cD(Z')=0$ implies lumpability and hence the second alternative, and the list of positive residuals is finite.
+
+Next choose positive rational $d_{i+1}$ and $E_{*,i}$ sufficiently small that with $r=q d_{i+1}$, $\xi=q(E_{*,i}+r^2)$ and $p_*=64\xi/d^2$ one has
+\begin{align}
+ &r<d/(8q), \qquad
+ p_*<\min\{u/2,q^{-M-1},a_0\},\qquad 12p_*+3\xi<\lambda_i,
+ \label{eq:scales}\\
+ &2q\sqrt{t\bigl(\sqrt{qE_{*,i}}+2\sqrt q\,r+4p_*\bigr)}
+ <\gamma/2 .\nonumber
+\end{align}
+Every target on the right has already been fixed at this step. Put $E_*=\min_i E_{*,i}$.
+
+For each output, one of the $J_0+1$ intervals $(d_{i+1},d_i]$ contains none of the at most $J_0$ pairwise row distances of $S$. Take connected components of the graph joining rows at distance at most $d_{i+1}$. Each component has diameter at most $r$ by the triangle inequality, and different components are separated by more than $d_i$. Hence for a distant output with $E(G)\le E_*$, Lemma~\ref{lem:local} applies. By \eqref{eq:table-error} the table obtained fails the first alternative of \eqref{eq:test}. Lemma~\ref{lem:transfer} and \eqref{eq:scales} give $g_t(G)\ge\gamma$.
+
+Of the $N$ distant outputs at most $B/E_*$ can have $E(G)>E_*$. Their deficits are at least $-\log q$ each. The close outputs have total deficit at least $-32CB/b$ by Lemma~\ref{lem:close}. Using \eqref{eq:budgets} gives
+\[
+ \gamma N\le tB+32CB/b+(\log q+\gamma)B/E_* .
+\]
+By the distance bound of Lemma~\ref{lem:close}, an admissible coefficient is
+\begin{equation}\label{eq:coef}
+ c(K)=\left[\frac8b+
+ \frac{t+32C/b+(\log q+\gamma)/E_*}{\gamma}\right]^{-1}.
+\end{equation}
+The proof after \eqref{eq:test} needs only these finite tests and the scale inequalities. In particular any positive $t\in\mathbb N$ and $\gamma$ passing those tests suffice.
+\end{proof}
+
+\subsection{Computation and uniformity}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, algorithms]
+\emph{Rational matrix.}
+Suppose $K$ has integer numerator matrix with common denominator $D_0$. The eigenvalues are real algebraic numbers, so one can order the finitely many products in the proof of Proposition~\ref{prop:exact}, including ties. The length cutoff is obtained from $\rho^l<\rho\kappa$ with rational $\rho,\kappa$. Choose a rational upper bound for $R$ strictly below one and compute $t,\gamma$ as in that proof. At scale $i$ take
+\[
+ \lambda_i=\tfrac14(qD_0^2)^{-M}.
+\]
+For a nonlumpable table on $k\le M$ inputs two words in one class differ in a next-class probability by at least $D_0^{-k}$. Their squared deviations from any common prediction sum to at least half the squared gap. Thus $\cD(Z')\ge q^{-k}D_0^{-2k}/2>\lambda_i$, and lumpable tables satisfy the other alternative. This proves \eqref{eq:test} without enumeration. Repeatedly halving candidate scales until \eqref{eq:scales} holds and taking a positive rational below \eqref{eq:coef} finishes the recursion.
+
+\medskip
+\noindent\emph{Arbitrarily precise enclosures.}
+A comparison between two products of computable reals can remain undecided when they coincide. Instead, choose rational bounds in \eqref{eq:base} with strict slack and choose $s$ with strict slack. These choices are effective, for instance by bounding $\rho$ using $m_0$ as below. Search simultaneously over all finite lists of candidates $t,\gamma,d_i,\lambda_i,E_{*,i}$ with $t$ a positive integer and the other parameters positive rationals. For each list, $u$ and the integer $M$ at each scale are computed exactly from rational data, since $1/\nu$ is an integer. The table frequencies can also be checked exactly.
+
+For each retained table test the strict alternatives in \eqref{eq:test} in parallel by refining enclosures. The entropy bound in Lemma~\ref{lem:transfer} permits evaluation even at zero. Accept the list when one alternative for every table and all the strict scale tests have been certified. Give each list progressively more computation time so that a failed candidate cannot block the search. The existence proof supplies at least one successful list, since $\gamma$ there can be decreased to a positive rational. The returned lower bound may depend on the enclosures.
+
+\medskip
+\noindent\emph{Uniform coefficient.}
+Fix positive rational floors $m,\kappa$ as in the theorem. Take rational $0<m_0<\min\{m,1/q\}$, and let $\unif$ denote the matrix with all entries $1/q$. Writing
+$K=q m_0\unif+(1-qm_0)M_0$
+with $M_0$ symmetric stochastic gives a common upper bound $1-qm_0$ for the nonconstant spectrum. The squared separation of distinct rows is at least $2\kappa^2$, by applying $K$ to the difference of two unit coordinate vectors. Choose rational bounds with slack and a common $s$ as above.
+
+In the cube $[0,1]^{q^2}$, the admissible family is defined by rational polynomial equalities and weak inequalities. For the eigenvalue constraint use all principal minors of $K-\kappa\Id$ on the symmetric matrices. Enumerate closed rational boxes, allowing them to extend beyond the cube, with either of the following certificates.
+\begin{itemize}
+\item A defining condition fails strictly throughout the box.
+\item For all admissible points in the box, interval bounds verify one candidate list of strict tests.
+\end{itemize}
+To issue the second certificate use the finite formulas for matrix products and conditional probabilities, which divide only by known positive frequencies. Intersect enclosures of probabilities with $[0,1]$ and use continuity of the entropy terms with the modulus already proved. For a fixed candidate the integer cutoffs are fixed throughout the box. At any admissible point the strict margins for a successful candidate ensure certification on a sufficiently small surrounding box. At an inadmissible point some defining condition fails strictly.
+
+The interiors of the certified boxes therefore cover the cube. Test finite subcollections for coverage by subdividing at all rational endpoints and checking relatively open cells of every dimension. Compactness ensures termination. Use the minimum of the certified positive rational coefficients in a finite cover, or one if all its boxes are exclusions. This proves uniform computability. Neither algorithm needs an upper bound on $n$.
+\end{proof}
+
+Even the first recursion can involve exceedingly large integers. It is useful to have a separate method in which the coefficient is accessible by small matrix calculations.
+
+\section{Identification from both time directions}\label{sec:directed}
+
+Here the two directions of time can distinguish different pairs of letters. We first prove a joint estimate for two symmetric kernels. A single partition of each output alphabet must serve both kernels throughout the argument.
+
+\subsection{Simultaneous observation}
+
+\begin{proposition}\label{prop:pair}
+Let $q$ be prime. Let $K_1,K_2$ be symmetric positive semidefinite stochastic matrices with strictly positive entries. Suppose
+\begin{equation}\label{eq:joint-separation}
+ \min_{a\ne b}\frac12\sum_{\ell=1}^2
+ \norm{(K_\ell)_{a*}-(K_\ell)_{b*}}_2^2\ge b_0>0 .
+\end{equation}
+There is a positive coefficient $c$ such that
+\[
+ \tfrac12(B_{K_1}(F)+B_{K_2}(F))\ge c D(F)
+\]
+for all $n,F$. One can compute a coefficient from arbitrarily accurate enclosures and, for rational inputs, without enumerating tables. A uniform positive coefficient can be computed given positive rational floors on the entries and on the quantity in \eqref{eq:joint-separation}.
+\end{proposition}
+
+\begin{proof}
+Use angle brackets $\langle z_\ell\rangle$ for the average over $\ell=1,2$, and the norm
+$\norm{v}_{\mathrm{av}}^2=\langle\norm{v_\ell}_2^2\rangle$
+for pairs of vectors. This is a Euclidean norm after scaling the concatenated vector by $1/\sqrt2$. For pairs of matrices use the same convention with the Frobenius norm. Take common bounds $m_0,\rho$ from \eqref{eq:base} and replace $b$ there by a rational lower bound $0<b\le b_0$ on the joint separation. Choose $s,\nu,a_0,C$ as before. Write
+\[
+ B=\langle B_{K_\ell}\rangle,\qquad
+ E=\langle E_\ell(G)\rangle,\qquad
+ g_t=\langle g_{t,\ell}(G)\rangle .
+\]
+The quantities $e(G),D(F)$ are unchanged. Lemma~\ref{lem:budgets} holds by averaging. The small-support bound holds separately, since each kernel contracts the centered space by at most $\rho$. For a close output the same relabeling minimizes the prediction error under both laws. The comparison through $W$ in Lemma~\ref{lem:close} uses the two row distances on the error event. Average the squared comparisons before using \eqref{eq:joint-separation} to get $be(G)\le4E+8e(G)^{1+\nu}$. The information estimate holds separately. This gives the same conclusion $D\le8B/b+N$ and the same bound on the total contribution of close outputs.
+
+\medskip
+\noindent\emph{Exact tables.}
+Take any balanced nontrivial table $Z$ lumpable for both kernels. The support graph, the chosen site and the projection $P$ in Section~\ref{sec:exact} depend only on the table under uniform input. Write $S_{Z,\ell}$ for the two split transitions. Both satisfy \eqref{eq:commute} with the same $P$. Let $\beta_\ell$ be the top eigenvalue of $K_\ell$ on $\ker P$. At least one is positive. Indeed a common component contains two distinct letters $a,b$. The difference of their coordinate vectors lies in $\ker P$, and at least one kernel sends it to a nonzero vector by \eqref{eq:joint-separation} and symmetry.
+
+For either kernel, every \emph{positive} eigenvalue $\lambda$ of $S_{Z,\ell}$ on $\ker P$ is strictly less than $\beta_\ell$. To see this, assume $\lambda\ge\beta_\ell$. In Lemma~\ref{lem:missing} the pullback is valid since $\lambda>0$. For $\mu_s=0$ the eigenfunction equation forces $h_s=0$. For all other $\mu_s$ the same alternatives yield \eqref{eq:additive}. The divisibility argument is unchanged and gives a contradiction. Thus when $\beta_\ell=0$, both operators vanish on $\ker P$ by positive semidefiniteness. They agree on $\operatorname{ran}P$, so the two powers for this kernel have equal information at every lag.
+
+Take a common $\kappa>0$ below every positive eigenvalue of the two kernels, including one. Use the maximum of the two ratio bounds $R$ from Section~\ref{sec:exact}, considering only positive denominators. Zero numerators require no comparisons. For the same choice of $t$ as there, each kernel with $\beta_\ell>0$ contributes a gap at least $\kappa^{2t}/6$. Consequently
+\[
+ \left\langle\cI(K_\ell^t)-\cI(S_{Z,\ell}^t)\right\rangle
+ \ge \kappa^{2t}/12=2\gamma,\qquad
+ \gamma=\kappa^{2t}/24 .
+\]
+
+\medskip
+\noindent\emph{A common approximate table.}
+For each pair of letters use the distance between the paired rows of $S_\ell$ in $\norm{\cdot}_{\mathrm{av}}$. Construct the partition from an empty interval of these distances, as in Section~\ref{sec:eff}. The same triangle inequality gives diameter at most $r$ and separation greater than $d$. For the resulting class variable $Z$, let $L_\ell$ and $S_\ell^0$ be the corresponding transitions. The two projection arguments in Lemma~\ref{lem:group} now give
+\[
+ \left\langle\norm{S_\ell-S_\ell^0}_{\Frob}^2\right\rangle^{1/2}
+ \le2\sqrt q\,r,\qquad
+ \left\langle\E\norm{T_\ell e_Z-e_ZL_\ell}_2^2\right\rangle
+ \le q(E+r^2)=\xi .
+\]
+Indeed, averaging paired rows within each class moves each paired row by at most $r$. Transposition preserves the averaged matrix norm, and summing over destination classes has norm at most $\sqrt q$ in both spaces. Hence distinct paired rows of $L_\ell$ have distance at least $d-4\sqrt q\,r\ge d/2$.
+
+The resampling probabilities $p_J$ depend only on $Z$. Let $w_J$ now be the average of the two squared changes of $T_\ell e_Z$. The first inequality of \eqref{eq:resample} follows from the paired separation and the second from the two separate small-support bounds. The estimate on $\sum_j w_{\{j\}}$ survives averaging. Lemma~\ref{lem:local} therefore yields a single table $Z'$ under the same cutoff conditions, with
+$\langle\cD_\ell(Z')\rangle\le12p_*+3\xi$
+by averaging the three squared errors. The balance and nontriviality arguments use only the common discrepancy probability.
+
+In the transfer proof, the distance $\bar d(R_{t,\ell},S_{Z',\ell}^t)$ is bounded separately by
+\[
+ t\left(\sqrt{q E_\ell(G)}
+    +\norm{S_\ell-S_\ell^0}_{\Frob}+4p_*\right).
+\]
+Averaging and using Cauchy--Schwarz gives the bound under the square root in \eqref{eq:transfer}. Concavity of the square root gives \eqref{eq:transfer} for the average of the two absolute information differences.
+
+\medskip
+\noindent\emph{Finite tests.}
+Use \eqref{eq:test} with the averaged residual and the averaged gap. Vanishing of the averaged residual means that both lumpability equations hold. The preceding joint gap and transfer thus justify \eqref{eq:scales} and \eqref{eq:coef} with the averaged quantities. For a common rational denominator $D_0$ take $\lambda_i=(qD_0^2)^{-M}/8$, since one failing kernel suffices and averaging can halve its residual. For computable inputs the tests are again finite strict disjunctions. For uniformity use the cube of pairs, all principal minors for positive semidefiniteness of each kernel, and the rational polynomial inequalities \eqref{eq:joint-separation}. The bounds $m_0,\rho,b$ are common, and the same finite cover procedure applies. It never needs a uniform lower bound on the nonzero eigenvalues.
+\end{proof}
+
+\subsection{A path comparison and the criterion}
+
+\begin{lemma}\label{lem:path}
+For doubly stochastic matrices $M_1,\ldots,M_k$ on the same alphabet,
+\[
+ B_{M_1\cdots M_k}(F)\le \sum_{j=1}^k B_{M_j}(F),
+ \qquad B_{M^\top}(F)=B_M(F).
+\]
+\end{lemma}
+\begin{proof}
+Start uniformly and use transitions $M_j^{\otimes n}$ successively. Compare the recoded path to the product of the time-inhomogeneous one-letter chains with their true one-step pair transitions, started uniformly. Each site stays uniform. A positive-probability path has positive probability under the comparison law since every traversed letter pair occurs in the true marginal. The chain rule gives divergence $\sum_j B_{M_j}$ exactly as in Lemma~\ref{lem:budgets}. Projecting to the two endpoints and then splitting at the product of the true endpoint pair marginals gives the inequality, even when entries vanish. Transposition exchanges the two times of every pair, preserving mutual information.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:directed}]
+If distinct letters $a,b$ have both equal rows and equal columns, use two sites and transpose $a,b$ in the second site whenever the first site equals a fixed letter. Each transition probability is preserved, since a change of the starting letter uses equal rows and a change of the ending letter uses equal columns. The recoded process has zero loss, while its second letter depends on both sites. This proves necessity.
+
+For sufficiency set $A_1=LL^\top$, $A_2=L^\top L$. They are symmetric positive semidefinite stochastic matrices. Each has strictly positive diagonal. Their support graphs on the two sides of the bipartite graph connect vertices sharing a neighbor. By connectedness both are connected, so $K_\ell=A_\ell^d$ has positive entries for $d=q-1$ by paths padded with loops. If $L$ has positive entries use $d=1$.
+
+For $x$ the difference of two distinct coordinate vectors, $A_1x=0$ is equivalent to $L^\top x=0$ by the quadratic form. Likewise $A_2x=0$ is equivalent to $Lx=0$. The null spaces are unchanged by powers. Thus the hypothesis excludes simultaneous vanishing and gives \eqref{eq:joint-separation} for some $b_0>0$. Apply Proposition~\ref{prop:pair} and Lemma~\ref{lem:path} to obtain
+\[
+ cD(F)\le\tfrac12\bigl(B_{K_1}(F)+B_{K_2}(F)\bigr)\le 2d B_L(F).
+\]
+For computation one can always take $d=q-1$ without deciding the support graph.
+
+If the entries of $L$ are at least $m>0$, the entries of each $A_\ell$ are at least $qm^2$. For $d=1$ and each $x$ as above,
+\[
+ \frac{\norm{A_1x}_2^2+\norm{A_2x}_2^2}{2}
+ \ge\frac{\norm{L^\top x}_2^4+\norm{Lx}_2^4}{4}
+ \ge\frac{(\norm{L^\top x}_2^2+\norm{Lx}_2^2)^2}{8}.
+\]
+These are ordinary Euclidean norms. The first inequality uses Cauchy--Schwarz and $\norm x_2^2=2$. Thus a rational floor $\delta>0$ in \eqref{eq:directed-separation} supplies $b_0=\delta^2/8$ for the uniform algorithm.
+\end{proof}
+
+\begin{corollary}\label{cor:power}
+For prime $q$, a doubly stochastic $L$ also satisfies $B_L\ge cD$ for some $c>0$ if a power $L^m$ meets the sufficient conditions of Theorem~\ref{thm:directed}. In particular this holds for any invertible doubly stochastic $L$ with a strictly positive power.
+\end{corollary}
+\begin{proof}
+Use $B_{L^m}\le mB_L$. In the invertible case every power has distinct rows. Alternatively, when $L^m$ is invertible with positive entries, Theorem~\ref{thm:main} applies directly to $L^m(L^\top)^m$ whose deficit is at most $2m B_L$ by Lemma~\ref{lem:path}.
+\end{proof}
+
+\begin{example}
+Consider the singular matrix
+\[
+ L=\frac1{12}
+ \begin{pmatrix}5&2&5\\5&2&5\\2&8&2\end{pmatrix}.
+\]
+The first two rows coincide and so do the first and third columns. Neither symmetric comparison kernel separates all pairs by itself. Their joint separation is positive, so the conclusion holds.
+\end{example}
+
+\section{A direct bound from one eigenvector}\label{sec:simple}
+
+We now prove Theorem~\ref{thm:simple} independently of Sections~\ref{sec:close}--\ref{sec:directed}. In this section and the next, $\rho$ denotes the actual largest eigenvalue of $K$ off constants, with a centered eigenvector $u$ of variance one. Suppose $\rho$ is simple and let
+\[
+ h=\min_{b\ne c}(u(b)-u(c))^2>0,\qquad
+ \tau=\max\{\rho^2,\lambda_3(K)\}<\rho ,
+\]
+where the eigenvalues are in decreasing order and we use zero for $\lambda_3$ if $q=2$. Let $P$ now be the orthogonal projection onto the span of $u_j=u(X_j)$, $1\le j\le n$. These form an orthonormal basis of the $\rho$-eigenspace of $T$. On its orthogonal complement within the centered space, $T$ has spectrum in $[0,\tau]$.
+
+\subsection{A spectral estimate for all output sites}
+
+For each $G$ let $Jv=v(G)$ be the isometry from functions on $[q]$ to functions on the words. Then $S=J^*TJ$ and $R_t=J^*T^tJ$. Define
+\begin{equation}\label{eq:overlap}
+ \mathcal A=J^*PJ,\qquad a=\lambda_{\max}(\mathcal A),\qquad
+ \cV=\tr(\mathcal A-\mathcal A^2).
+\end{equation}
+These depend on $G$. The operator $\mathcal A$ vanishes on constants and has eigenvalues in $[0,1]$. For symmetric operators, $\preceq$ denotes the order of positive semidefinite differences.
+
+\begin{lemma}\label{lem:variance}
+With $W=q/(\rho-\tau)^2$ we have $\sum_i \cV(F_i)\le W B$.
+\end{lemma}
+\begin{proof}
+Take an orthonormal eigenbasis of $S$ containing the constant function. For each centered member $\psi$, write $z=\norm{PJ\psi}_2^2=\langle\psi,\mathcal A\psi\rangle$. The squared norm of $(TJ-JS)\psi$ is the variance of the eigenvalue of $T$ under the squared spectral coefficients of $J\psi$. This distribution has mass $z$ at $\rho$ and the rest in $[0,\tau]$. Its variance is at least $(\rho-\tau)^2z(1-z)$, by the variance formula using two independent draws. Summing over the basis gives
+\[
+ q E(G)=\norm{TJ-JS}_{\HS}^2
+ \ge(\rho-\tau)^2\cV .
+\]
+Indeed the sum of squared diagonal entries of $\mathcal A$ is at most $\tr(\mathcal A^2)$, and the Hilbert--Schmidt norm on the left can also be computed in the basis of symbol indicators scaled by $\sqrt q$. Apply Lemma~\ref{lem:budgets}.
+\end{proof}
+
+\begin{proposition}\label{prop:one}
+Suppose that for some $0<\theta<1$ and $A>0$ every output under consideration satisfies
+\begin{equation}\label{eq:hyp}
+ a>\theta\quad\Longrightarrow\quad e(G)\le A\cV.
+\end{equation}
+Choose a positive integer $t$, write $r=\rho^t$ and $s=(\tau/\rho)^t$, and require
+\[
+ (q-1)r<1,\qquad A_0=\frac{1}{2(1+(q-1)r)}-(q-1)s^2>0 .
+\]
+These conditions hold for all sufficiently large $t$. Set
+\[
+ L_0=\max\left\{\frac{1}{1-\theta},\
+ \frac{2q\sqrt{q-1}\,A}{1-(q-1)r}\right\}.
+\]
+Then
+\begin{equation}\label{eq:one}
+ D\le \left[\left(1-\frac1q\right)
+ \frac{t/r^2+L_0 W}{A_0}+2A W\right] B .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For each output we prove
+\begin{equation}\label{eq:individual}
+ g_t(G)/r^2\ge A_0\one_{\{a\le\theta\}}-L_0\cV.
+\end{equation}
+Write $\Pi=\Id-\unif$ for projection off constants on the alphabet. Whenever $0\preceq X\preceq r\Pi$, projection of the coordinate vectors gives
+\[
+ |q X_{ab}|\le(q-1)r,\qquad \norm X_{\Frob}\le\sqrt{q-1}\,r .
+\]
+Here and below matrix norms use ordinary entries. For $X=K^t-\unif$, the Frobenius norm is also at least $r$. Taylor expansion at $\unif$, with the linear term vanishing, gives
+\[
+ \cI(K^t)\ge r^2/[2(1+(q-1)r)] .
+\]
+
+If $a\le\theta$, compression of the spectral estimate on $T^t$ gives
+\[
+ 0\preceq R_t-\unif\preceq r\mathcal A+rs(\Pi-\mathcal A).
+\]
+The elementary inequality $\log x\le x-1$ and monotonicity of trace of the square in the positive semidefinite order imply
+\begin{align*}
+ \cI(R_t)&\le\norm{R_t-\unif}_{\Frob}^2
+ \le r^2\bigl(\tr\mathcal A+(q-1)s^2\bigr)\\
+ &\le r^2\bigl(\cV/(1-\theta)+(q-1)s^2\bigr).
+\end{align*}
+For the middle bound, each eigenvalue $x$ of $\mathcal A$ off constants contributes at most $x+(1-x)s^2$ after division by $r^2$, by convexity. For the last bound use $x(1-x)\ge x(1-\theta)$. This proves \eqref{eq:individual} in this case.
+
+If $a>\theta$, choose a predicting input $j$ and relabeling attaining $e=e(G)$. Let $Q$ project onto all functions of $X_j$ and write $C_{ab}=\Pr(X_j=b\mid G=a)$. This matrix is doubly stochastic. The projection commutes with $T$ and fixes constants. We have
+\[
+ R_t=M+H,\quad M=J^*QT^tQJ=CK^tC^\top,\quad
+ H=J^*(\Id-Q)T^t(\Id-Q)J\succeq0.
+\]
+Convexity of $x\log(qx)$ gives $\cI(M)\le\cI(K^t)$ by averaging rows and columns. Moreover
+\[
+ \norm H_{\Frob}\le\tr H\le r(q-\norm C_{\Frob}^2)\le 2qr e.
+\]
+The middle bound uses $J^*QJ=CC^\top$. The $q$ entries of $C$ selected by the predicting permutation sum to $q(1-e)$, so their squares sum to at least $q(1-e)^2$.
+
+Throughout the segment from $M$ to $R_t$, write the matrix as $\unif+X$. We have $0\preceq X\preceq r\Pi$ since $M-\unif=C(K^t-\unif)C^\top\succeq0$ and $R_t-\unif\preceq r\Pi$. The derivative of $\cI$ along $H$ is its Frobenius pairing with the matrix of entries $q^{-1}\log(1+qX_{ab})$, as $H$ has zero total sum. The norm of this matrix is at most $\sqrt{q-1}\,r/(1-(q-1)r)$ by the mean value theorem. Integration gives
+\[
+ \cI(R_t)-\cI(K^t)\le
+ \frac{2q\sqrt{q-1}}{1-(q-1)r}\,r^2 e .
+\]
+Now \eqref{eq:hyp} proves \eqref{eq:individual}.
+
+Let $N$ count outputs with $a\le\theta$. By \eqref{eq:budgets} and Lemma~\ref{lem:variance},
+$A_0N\le(t/r^2+L_0W)B$.
+For $a>\theta$ keep the best matches with $e<(1-1/q)/2$. Independence of outputs makes their input indices distinct, by the agreement argument of Lemma~\ref{lem:close}. Extend to any permutation of inputs. On each remaining site there exists a relabeling with error at most $1-1/q$, by averaging over relabelings. For the discarded matches this error is at most $2e$. Consequently
+\[
+ D\le (1-1/q)N+2A\sum_i\cV(F_i),
+\]
+which proves \eqref{eq:one}.
+\end{proof}
+
+\subsection{Ordering the possible values of a sum}
+
+Let $v$ be any centered function of variance one on $[q]$, and set
+\begin{equation}\label{eq:fourier}
+ f=v(G),\quad p=Pf=\sum_j c_j u_j,\quad
+ w=\sum_j c_j^2,\quad \varepsilon=1-w=\E(p-f)^2,\quad m=\max_j c_j^2.
+\end{equation}
+
+\begin{lemma}\label{lem:order}
+For the data in \eqref{eq:fourier} we have $mh\,e(G)\le 2q\varepsilon$.
+\end{lemma}
+\begin{proof}
+Assume $m>0$ and choose $j$ with $c_j^2=m$. Order its input letters by increasing $c_j u$ and the output letters by increasing $v$, with fixed tie breaking. Match the two orders. For fixed other inputs the values of $p$ have that same strict order and consecutive gaps at least $\sqrt{mh}$. If the section of $G$ differs from the matched permutation, two of its $v$-values in this order must be nonincreasing. Indeed a strictly increasing list of length $q$ would use each output letter exactly once in the matched order. For the two offending inputs, the errors $p-f$ differ by at least $\sqrt{mh}$ and the sum of their squares is at least $mh/2$. The conditional mean squared error on every such section is thus at least $mh/(2q)$. The prediction error of the fixed permutation is bounded by the probability of these sections.
+\end{proof}
+
+\begin{lemma}\label{lem:polynomial}
+For $k=4q-2$, put
+\[
+ L=(2k\sqrt q)^{2q-1},\qquad
+ C_*=\max\left\{4,\ \frac{4q^2}{h},\
+ \left(\frac{4^q L}{q!}\right)^2\right\}.
+\]
+Then $e(G)\le C_*\varepsilon$ for every $v$ as in \eqref{eq:fourier}.
+\end{lemma}
+\begin{proof}
+The cases $\varepsilon\ge1/4$ and $m\ge1/(2q)$ follow from $e(G)\le1$ and Lemma~\ref{lem:order}, respectively. Otherwise $w>3/4$ and $m<1/(2q)$. Consider the monic polynomial
+$D_v(z)=\prod_{b=1}^q(z-v(b))$.
+For each subset of $q$ distinct indices, the coefficient of $\prod_{j\in I}u_j$ in $D_v(p)$ is $q!\prod_{j\in I} c_j$. Indeed, taking the inner product with that function kills any monomial missing one of the indices. By orthonormality,
+\[
+ \E D_v(p)^2\ge (q!)^2\sum_{|I|=q}\prod_{j\in I}c_j^2
+ \ge q!\,4^{-q}.
+\]
+To see the second inequality, sum products over ordered distinct choices. At each step the sum of weights remaining is at least $w-(q-1)m>1/4$. In particular the assumed regime already forces $n\ge q$.
+
+One factor in $D_v(p)$ equals $p-f$, while $\abs f\le\sqrt q$ and all other factors have absolute value at most $|p|+\sqrt q$. Hence
+\[
+ \E D_v(p)^2\le \E\bigl[|p-f|(|p|+\sqrt q)^{2q-1}\bigr]\le L\sqrt\varepsilon .
+\]
+For the last step, expand the even moment $\E p^k$. Independence and centering leave only partitions of the $k$ occurrences into blocks of size at least two, with a distinct index assigned to each block. For a block of size $l\ge2$, $\sum_j |c_j|^l\le1$. Dropping distinctness bounds the sum of the absolute coefficient products for each partition by one. There are at most $k^k$ partitions and $|u|\le\sqrt q$, so $\norm p_k\le k\sqrt q$. Apply the triangle inequality in $L^k$ and then Cauchy--Schwarz. Comparing the two bounds proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:simple} for general $q$]
+Choose a centered unit eigenvector $v$ of $\mathcal A$ at $a$. Such a vector exists also for $a=0$. Then $w=a$ and $\cV\ge a(1-a)$. On $a>1/2$, Lemma~\ref{lem:polynomial} implies \eqref{eq:hyp} with $\theta=1/2$ and $A=2C_*$. The reciprocal of the bracket in \eqref{eq:one} is the asserted positive coefficient.
+\end{proof}
+
+\section{A three-state coefficient}\label{sec:ternary}
+
+For three symbols a fourth-moment identity makes the direct argument substantially more precise. We retain the notation of \eqref{eq:fourier}.
+
+\begin{lemma}\label{lem:ternary}
+When $q=3$ we have $1-m\le50\varepsilon$.
+\end{lemma}
+\begin{proof}
+Every centered unit function $v$ on three symbols satisfies
+\[
+ v^3=\tfrac32 v+\E v^3,\qquad \E v^4=\tfrac32.
+\]
+Indeed the monic polynomial with the three values as roots has zero quadratic coefficient and linear coefficient $-3/2$. Averaging determines the constant term, and multiplying by $v$ and averaging proves the second identity. This applies to $u$ as well.
+
+Write $x_j=c_j^2$, $L=\sum_{j<k}x_jx_k$ and $T_3=\sum_{i<j<k}x_i x_j x_k$. Expansion gives $\E p^4=\tfrac32 w^2+3L$. Remove from $p^3$ its orthogonal projection onto the constants and all $u_j$, leaving $H$. The identities above show that the terms of $H$ on each pair are
+\[
+ 3c_j^2c_k(u_j^2-1)u_k+3c_k^2c_j(u_k^2-1)u_j
+\]
+and those on each triple are $6c_i c_j c_k u_i u_j u_k$. Terms on different sets of indices are orthogonal by centering in each index. Since $\E(u^2-1)^2=1/2$, the squared norm for one pair is at most $9x_jx_k(x_j+x_k)$ by the squared triangle inequality. Consequently
+\[
+ \norm H_2^2\le 9\sum_{j<k}x_jx_k(x_j+x_k)+36T_3
+ =9wL+9T_3\le12wL,
+\]
+using $3T_3\le wL$. Young's inequality $fp^3\le f^4/4+3p^4/4$ now gives
+\begin{align*}
+ \tfrac34(L-\varepsilon)
+ &\le(\E p^4-\E f^4)/4
+ \le \E[(p-f)p^3]\\
+ &=\E[(p-f)H]\le\sqrt{12L\varepsilon}.
+\end{align*}
+Here $p-f$ is orthogonal to the removed terms. This yields $L\le24\varepsilon$, since for $L>\varepsilon>0$ the ratio $y=L/\varepsilon$ satisfies $9(y-1)^2\le192y$, impossible for $y\ge24$. If $\varepsilon=0$ the displayed bound gives $L=0$ directly.
+
+For $\varepsilon\ge1/50$ the claim is immediate. Otherwise $w>49/50$ and $w(w-m)\le w^2-\sum_j x_j^2=2L$, giving
+$1-m\le\varepsilon+48\varepsilon/w\le50\varepsilon$.
+\end{proof}
+
+\begin{proof}[Proof of the numerical claim in Theorem~\ref{thm:simple}]
+For \eqref{eq:ternary} direct diagonalization gives
+\[
+ \rho=\frac{9+\sqrt7}{20},\qquad
+ \lambda_3=\frac{9-\sqrt7}{20}<\rho^2,\qquad
+ u=\frac{(2,\sqrt7-3,1-\sqrt7)}{\sqrt{(28-8\sqrt7)/3}} .
+\]
+Thus $\tau=\rho^2$. The closest pair of values of $u$ is the last two. By substitution, using $2.64575<\sqrt7<2.64576$,
+\[
+ h=\frac{3(2\sqrt7-4)^2}{28-8\sqrt7}>\frac{73}{100},
+ \qquad W<52,\qquad
+ \frac1{16}<r=s=\rho^5<\frac7{100}
+\]
+for $t=5$.
+
+Take $\theta=124/125$ and use $v$ from the general proof, with $w=a$. If $a>\theta$, Lemma~\ref{lem:ternary} gives $m>3/5$. Lemma~\ref{lem:order} then yields
+\[
+ e(G)\le\frac{6(1-a)}{mh}\le\frac{6\cV}{mha}
+ \le\frac{31250}{2263}\cV\le14\cV .
+\]
+With $A=14$ we have $A_0\ge21/50$ and $L_0\le140$, using $\sqrt2/(1-2r)\le5/3$. In particular $t/r^2\le1280$. Substitution into \eqref{eq:one} gives
+\[
+ D\le\left[\frac23\frac{1280+140\cdot52}{21/50}
+       +28\cdot52\right]B
+ =\frac{947728}{63} B\le16000B .
+\]
+\end{proof}
+
+\section{Limits of the hypotheses}\label{sec:limits}
+
+Two exact examples illustrate where zero loss can fail to identify a site.
+
+\begin{example}[Composite alphabet]
+Write a letter as a pair in $[a]\times[b]$ with $a,b\ge2$. Take $K=K_a\otimes K_b$, where on $d$ symbols $K_d$ averages the identity and the uniform matrix with equal weights. These kernels satisfy all the positivity and symmetry assumptions. For two sites, exchange only the two $[b]$ components. This bijection commutes with the product transition, so the recoded process has the original law and $B=0$. Each output depends on both inputs, giving $D>0$. The prime-alphabet conclusion therefore cannot hold for arbitrary composite alphabets without additional hypotheses.
+\end{example}
+
+\begin{example}[Indistinguishable letters]
+On three symbols take
+\[
+ K=\frac1{12}\begin{pmatrix}5&5&2\\5&5&2\\2&2&8\end{pmatrix}.
+\]
+It is strictly positive entrywise, symmetric and stochastic, with identical first two rows and columns. On words of length two, swap symbols one and two in the second site exactly when the first site equals three. This bijection preserves transition probabilities even though its second output depends on both sites. Again $B=0$ and $D>0$.
+\end{example}
+
+The estimates concern the population law, a common kernel at every input, and a bijection used at both times. They give no sample complexity bound. A classification for composite alphabets without the separated eigenvector assumption, and good quantitative dependence on a small spectral or entry floor, would require further arguments.
+
+\paragraph{Scope of verification.}
+In Lean~4, \texttt{Indicios.Rigidity.solved} proves existence in Theorem~\ref{thm:main}. The normalized statements \texttt{V6Audit.page68} and \texttt{V6Audit.page102} minimize over assignments. The latter treats \eqref{eq:ternary}. Neither computes a coefficient.
+
+The theorem \texttt{V6Audit.twin\_counterexample} in \texttt{Twins} verifies necessity in Theorem~\ref{thm:directed} even without primality or connectedness. It exhibits a two-site permutation with positive distance, zero loss and unchanged transition weights. Sufficiency and the effective procedures are proved on paper.
+
+For \eqref{eq:ternary}, the lemmas \texttt{oneContrast}, \texttt{remainingContrasts} and \texttt{ternaryShort} in \texttt{Bridges} check numerical implications and summation, given the analytic and assignment bounds.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt plus 0.2pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Buchholz}
+P.~Buchholz.
+\href{https://doi.org/10.2307/3215235}{Exact and ordinary lumpability in finite Markov chains}.
+\emph{Journal of Applied Probability} \textbf{31} (1994), 59--75.
+
+\bibitem{CWW}
+M.~C.~H.~Choi, Y.~Wang and G.~Wolfer.
+Geometry and factorization of multivariate Markov chains with applications to MCMC acceleration and approximate inference.
+\arxiv{2404.12589}.
+
+\bibitem{DD}
+D.~D'Angeli and A.~Donno.
+The lumpability property for a family of Markov chains on poset block structures.
+\arxiv{1304.4180}.
+
+\bibitem{DMN}
+A.~De, E.~Mossel and J.~Neeman.
+Non interactive simulation of correlated distributions is decidable.
+\arxiv{1701.01485}.
+
+\bibitem{FKN}
+E.~Friedgut, G.~Kalai and A.~Naor.
+FKN, first proof, rewritten.
+\arxiv{2105.03246}.
+
+\bibitem{GK}
+P.~G\'acs and J.~K\"orner.
+\href{https://cs-web.bu.edu/faculty/gacs/papers/commoninf.pdf}{Common information is far less than mutual information}.
+\emph{Problems of Control and Information Theory} \textbf{2} (1973).
+
+\bibitem{GT}
+B.~C.~Geiger and C.~Temmel.
+Lumpings of Markov chains, entropy rate preservation, and higher-order lumpability.
+\arxiv{1212.4375}.
+
+\bibitem{HM}
+A.~Hyv\"arinen and H.~Morioka.
+\href{https://proceedings.mlr.press/v54/hyvarinen17a.html}{Nonlinear ICA of temporally dependent stationary sources}.
+\emph{Proceedings of Machine Learning Research} \textbf{54} (2017), 460--469.
+
+\bibitem{PRF}
+A.~Painsky, S.~Rosset and M.~Feder.
+Generalized independent component analysis over finite alphabets.
+\arxiv{1508.04934}.
+
+\bibitem{RS}
+A.~Rubinstein and M.~Safra.
+Boolean functions whose Fourier transform is concentrated on pairwise disjoint subsets of the input.
+\arxiv{1512.09045}.
+
+\bibitem{HW}
+H.~Wang.
+Polynomial sample complexity of noninteractive simulation over finite alphabets.
+\arxiv{2611.11974}.
+
+\bibitem{XW}
+X.~Wang.
+Fibre factorization and automorphisms of direct products of bipartite graphs.
+\arxiv{2611.00775}.
+
+\end{thebibliography}
+\end{document}
